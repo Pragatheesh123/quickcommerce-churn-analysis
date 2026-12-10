@@ -112,7 +112,20 @@ Features use only orders before each customer's latest order. 60/20/20 split by 
 
 **A/B test, designed, not run:** a "your usual items" reminder at day 20 with no order. Baseline: 58.1% of customers who reach day 20 go on to lapse. Sample size per arm (alpha 0.05, power 0.8): 38,347 / 9,615 / 4,285 to detect a 1 / 2 / 3 point drop. Recommended: plan for 2 points, 19,230 customers in total.
 
-Q6: [TBD]
+### Q6: Why do Indian quick-commerce users say they leave? ([notebook](notebooks/06_review_themes.ipynb))
+
+59,677 complaint reviews (1-2 stars) from Zepto, Blinkit and Instamart, tagged with 9 themes by keyword rules. These are shares *among complaints*, not how many users are unhappy.
+
+- **Support and refunds lead everywhere:** 45.3% of Zepto, 56.9% of Instamart and 23.6% of Blinkit complaints.
+- **Then it depends on the app:**
+  - Zepto: poor quality (22.6%) and late delivery (18.5%).
+  - Blinkit: prices and fees (17.9%).
+  - Instamart: high on every theme.
+- **Zepto over 12 months:** late-delivery complaints fell from 23-24% (Mar-May 2026) to 14-15% from July, while price and fee complaints rose from about 9% to 15.5% by November.
+- **Missing theme:** the app cancelling the order (6.5% of a labelled sample, also found by NMF). Planned as a 10th theme.
+- **Tagger accuracy:** [TBD until 100+ labels are hand-checked]. Provisional scores show precision 0.45-1.00 and recall 0.33-0.94 by theme. It over-counts "no reason given" and under-counts "poor quality".
+
+![Complaint themes by app](docs/charts/06_theme_share_by_app.png)
 
 ## Next steps
 

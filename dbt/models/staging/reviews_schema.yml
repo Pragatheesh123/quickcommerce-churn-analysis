@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_reviews
+    columns:
+      - name: review_id
+        tests: [unique, not_null]
+      - name: rating
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: text
+        tests: [not_null]
+
+  - name: mart_review_themes
+    columns:
+      - name: review_id
+        tests: [unique, not_null]
+      - name: app_label
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Zepto', 'Blinkit', 'Instamart']

@@ -14,6 +14,16 @@
 - Run 2 (cap 150,000 per app, 12:15-13:24): Zepto 81,683 (from 2025-12-01, reached the cut-off), Blinkit 150,000 (from 2026-08-18, cap reached), Swiggy 150,000 (from 2025-12-28, cap reached). All end 2026-12-09. Total 381,683, about 41 MB of Parquet
 - Checks: review_id unique in every file; ratings only 1-5; no empty text; no name or image columns saved
 - Problems: Blinkit covers only Aug-Dec 2026 (about 40k reviews a month). Swiggy reviews still mix food and Instamart
+- Instamart filter (decided 10 Dec 2026): Swiggy reviews mentioning "instamart" or "grocer" (1,861 reviews, 1,514 complaints). The looser list (also milk, vegetable, fruit) was rejected because it matched food reviews such as "veg biryani"
+- Hindi-script reviews (0.6% of complaints) are left out of the theme analysis; Hinglish in Latin script is kept but mostly missed by the English keyword rules
+
+## Hand labels (Week 5, local only)
+
+Stored in `data/raw/labels/` (git-ignored, because the files contain review text):
+- `theme_labels.csv`: 200 complaint reviews (per app 50 one-star + 16-17 two-star), drawn in a fixed order by `hash(review_id)` after the tagger rules were frozen. Themes drafted by Claude by reading each review. `cancel_note` = 1 where the complaint is about the app cancelling the order (not one of the 9 themes)
+- `instamart_filter_check.csv`: 100 reviews the Instamart filter kept; `is_instamart` = 0 where the review is mainly about food delivery. Drafted by Claude
+- **To do (Pragatheesh):** check at least 100 rows in each file, fix any wrong labels, and write `yes` in `checked_by_human` for each row checked. Notebook 06 then switches to the human-checked accuracy automatically
+- Known overlap risk: the 200 reviews read to design the themes could not be re-drawn (DuckDB's random order is not repeatable), so about 2-3 Instamart reviews may appear in both sets
 
 ## Layer B: price snapshot — DROPPED (10 Dec 2026)
 
