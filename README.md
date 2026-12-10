@@ -10,16 +10,30 @@ Full plan: [PRD.md](PRD.md)
 - Layer A: public Play Store reviews of Zepto, Blinkit and Swiggy Instamart (India)
 - Layer B: one-time price and availability snapshot from the same three apps
 
-Row counts after load:
+Row counts after load (from `scripts/load_instacart.py`, 10 Dec 2026):
 
 | Table | Rows |
 | --- | --- |
-| orders | [TBD] |
-| order_products__prior | [TBD] |
-| order_products__train | [TBD] |
-| products | [TBD] |
-| aisles | [TBD] |
-| departments | [TBD] |
+| orders | 3,421,083 |
+| order_products__prior | 32,434,489 |
+| order_products__train | 1,384,617 |
+| products | 49,688 |
+| aisles | 134 |
+| departments | 21 |
+
+Users: 206,209. Orders by set: prior 3,214,874 · train 131,209 · test 75,000. Every user has between 4 and 100 orders (median 10).
+
+Play Store reviews (from `scripts/collect_reviews.py`, 10 Dec 2026):
+
+| App | Reviews | Earliest | Latest |
+| --- | --- | --- | --- |
+| Zepto | 20,000 | 2026-08-26 | 2026-12-09 |
+| Blinkit | 20,000 | 2026-11-21 | 2026-12-09 |
+| Swiggy (food + Instamart, not filtered yet) | 20,000 | 2026-10-12 | 2026-12-09 |
+
+### Lapse definition
+
+A customer is **lapsed** if their latest order came after a gap of 30+ days (the data's cap). This flags 63,186 of 206,209 customers (30.6%).
 
 ### Limits
 
@@ -33,9 +47,14 @@ Row counts after load:
 
 ## How to run
 
+Tested on Python 3.13. Download the Kaggle zip and unzip the six CSVs into `data/raw/`.
+
 ```
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/load_instacart.py
+python scripts/collect_reviews.py
 cd dbt
 dbt build --profiles-dir .
 ```

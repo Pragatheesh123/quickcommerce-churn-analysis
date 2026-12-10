@@ -128,7 +128,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 | Term | Definition |
 | --- | --- |
 | **Lapse (churn proxy)** | An order whose `days_since_prior_order` = 30 (the cap), i.e. the customer went 30+ days without ordering. |
-| **Lapsed customer** | A customer whose **latest** order came after a 30+ day gap, or who has 2+ lapses in their history (final rule to be chosen in Week 1 and recorded here). |
+| **Lapsed customer** | A customer whose **latest** order (highest order_number, including train/test orders) came after a 30+ day gap. *Chosen 10 Dec 2026 (Week 1); matches the model target. Flags 63,186 of 206,209 customers (30.6%). Rejected: "2+ lapses in history", 52.2%.* |
 | **Lapse-risk label (for the model)** | For each customer, using all orders except the last: target = 1 if the last order's gap is 30+ days, else 0. |
 | **Cohort** | Customers grouped by total orders reached (order-number cohorts), since calendar dates are not available. |
 | **Retention curve** | Share of customers who reach order N, for N = 1…100. |
