@@ -16,3 +16,4 @@ data/processed/
 # Power BI local files (settings and data cache)
 dashboard/**/.pbi/localSettings.json
 dashboard/**/.pbi/cache.abf
+.pytest_cache/

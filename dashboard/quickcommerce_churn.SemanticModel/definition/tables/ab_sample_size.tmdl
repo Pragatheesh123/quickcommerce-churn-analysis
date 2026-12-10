@@ -3,11 +3,9 @@ table ab_sample_size
 	measure 'Lapse after day 20' = DIVIDE(MAX(ab_sample_size[lapse_now_pct]), 100)
 		formatString: 0%
 
-	measure 'Customers per group' = CALCULATE(SUM(ab_sample_size[n_per_arm]), ab_sample_size[drop_pts] = 2)
-		formatString: #,0
+	measure 'Customers per group' = VAR n = CALCULATE(SUM(ab_sample_size[n_per_arm]), ab_sample_size[drop_pts] = 2) RETURN INT(n / 1000) & "," & FORMAT(MOD(n, 1000), "000")
 
-	measure 'Customers in total' = CALCULATE(SUM(ab_sample_size[n_total]), ab_sample_size[drop_pts] = 2)
-		formatString: #,0
+	measure 'Customers in total' = VAR n = CALCULATE(SUM(ab_sample_size[n_total]), ab_sample_size[drop_pts] = 2) RETURN INT(n / 1000) & "," & FORMAT(MOD(n, 1000), "000")
 
 	measure 'Drop colour' = IF(SELECTEDVALUE(ab_sample_size[drop_pts]) = 2, "#1F3A5F", "#D5DBE3")
 

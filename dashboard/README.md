@@ -63,7 +63,6 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 - **Every table refreshes** without errors.
 - **Every report file is valid** against Microsoft's published Power BI JSON schemas.
 
-## To do (Pragatheesh)
+## Screenshots and PDF
 
-1. After the refresh, click **File → Export → Export to PDF** and save as `dashboard/quickcommerce_churn.pdf`.
-2. Save one screenshot per page as `dashboard/page1.png` … `page4.png`.
+`screenshots/page1.png` … `page4.png` are captures of the report canvas in Power BI Desktop (10 Dec 2026), and `quickcommerce_churn.pdf` is those 4 images in one file. To redo them from Power BI itself: **File → Export → Export to PDF**.

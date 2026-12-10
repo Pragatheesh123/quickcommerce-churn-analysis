@@ -1,13 +1,47 @@
 # Quick-Commerce Churn & Demand Analysis
 
-Which customers are about to stop ordering, why do Indian quick-commerce users say they leave, and what should an app stock and push to keep them?
+Which customers are about to stop ordering, why do Indian quick-commerce users say they leave, and what should an app do about it?
 
-**Deliverables:**
+I used 3.4 million Instacart orders (US, 2017) to find **who goes quiet and when**, built an early-warning model on each customer's first 3 orders, designed an A/B test for a fix, and tagged 59,677 one- and two-star Play Store reviews of Zepto, Blinkit and Instamart (India, 2026) to find **why users complain**.
+
+## Key findings
+
+- **People leave early and quietly.** 30.6% of customers went quiet for 30+ days. Customers with 10 or fewer orders are 50.7% of all customers but 71.2% of those who went quiet.
+- **One long gap is the warning sign.** With no 30+ day gap in the first 3 orders, 23.5% go quiet; with one, 40.6%. A model using only the first 3 orders puts 49.6% of its riskiest 10% in the quiet group, against 12.5% of the safest 10% (4.0x).
+- **The fix can be tested.** 58.1% of customers with no order by day 20 go quiet. A day-20 reminder test needs 9,615 customers per group to detect a 2-point drop (designed, not run).
+- **In India, refunds and support come first.** Over the same 3 months (Sep-Nov 2026) they are 59.0% of Instamart, 46.5% of Zepto and 23.3% of Blinkit complaints. The keyword tagger was checked by hand on 200 reviews (precision 0.64).
+
+The two data sources are different customers in different countries: the orders show the pattern, the reviews show the reasons.
+
+## Dashboard
+
+Power BI, 4 pages, one question each. [PDF](dashboard/quickcommerce_churn.pdf) · [how to open it and what each chart does](dashboard/README.md)
+
+| | |
+| --- | --- |
+| ![Page 1: who is leaving?](dashboard/screenshots/page1.png) | ![Page 2: can we spot them early?](dashboard/screenshots/page2.png) |
+| **1. Who is leaving?** New customers and people with long gaps | **2. Can we spot them early?** The first-3-orders model |
+| ![Page 3: how do we test a fix?](dashboard/screenshots/page3.png) | ![Page 4: why do Indian users complain?](dashboard/screenshots/page4.png) |
+| **3. How do we test a fix?** A/B test size, timing and what to offer | **4. Why do Indian users complain?** Review themes by app |
+
+## Deliverables
+
 - One-page memo: [docs/memo.md](docs/memo.md)
-- Dashboard: Power BI project [dashboard/quickcommerce_churn.pbip](dashboard/README.md), 4 pages (open it, click Refresh, then Ctrl+S). PDF and screenshots: [TBD]
+- Dashboard: [dashboard/quickcommerce_churn.pbip](dashboard/README.md) (open it, click Refresh, then Ctrl+S), [PDF](dashboard/quickcommerce_churn.pdf), [screenshots](dashboard/screenshots/)
 - Demo video: [TBD]
+- Full plan: [PRD.md](PRD.md) · AI work log: [docs/ai_work_log.md](docs/ai_work_log.md)
 
-Full plan: [PRD.md](PRD.md)
+## Repo layout
+
+```
+scripts/     load the Instacart CSVs, collect the reviews, two hand-check tools for the review labels
+dbt/         SQL models (staging -> marts) and 47 data tests, run on DuckDB
+notebooks/   01-06, one per question; each writes its dashboard tables at the end
+tests/       pytest checks (row counts, lapsed count, no review text published)
+dashboard/   Power BI project, its CSVs (dashboard/data), screenshots and PDF
+docs/        memo, charts, demo script, data collection notes, AI work log, LinkedIn post
+data/        raw data and the DuckDB file (git-ignored, not published)
+```
 
 ## Data
 
@@ -88,6 +122,8 @@ pytest
 
 ![Lapse rate by order number](docs/charts/01_lapse_rate_by_order.png)
 
+![Share of customers still ordering](docs/charts/01_retention_curve.png)
+
 ### Q2: How do lapsing customers differ? ([notebook](notebooks/02_segments_rfm.ipynb))
 
 - Timing is the clearest signal. 8.4% of customers who usually order within a week are lapsed, against 55.2% of those who usually wait 22-30 days.
@@ -113,6 +149,8 @@ Features use **only each customer's first 3 orders** (`mart_early_features`). Ev
 - Why not the whole history: an earlier version used all orders before the last one and scored AUC 0.765 (commit 8dd5521). But its top drivers were the most recent gaps, so it mostly learned "long gaps predict a long gap", close to the target itself. The first-3-orders model is weaker but answers the useful question, early enough to act. (First 5 orders would include the predicted order for the 21% of customers with only 4-5 orders.)
 
 ![Lapsed by risk decile](docs/charts/03_lapsed_by_risk_decile.png)
+
+![SHAP: what the model relies on](docs/charts/03_shap_importance.png)
 
 ### Q4: What to stock, and when? ([notebook](notebooks/04_demand_heatmap.ipynb))
 
@@ -144,6 +182,8 @@ Features use **only each customer's first 3 orders** (`mart_early_features`). Ev
 
 ![Complaint themes by app](docs/charts/06_theme_share_by_app.png)
 
+![Zepto complaint themes by month](docs/charts/06_theme_share_by_month.png)
+
 ## Next steps
 
 - Ask Blinkit, Zepto and Swiggy for written permission to compare prices; their terms allow use with consent. Without it, no price data is collected.
@@ -156,7 +196,7 @@ Features use **only each customer's first 3 orders** (`mart_early_features`). Ev
 See [docs/ai_work_log.md](docs/ai_work_log.md).
 
 **Summary:**
-- **Who wrote the code:** Claude Code drafted all 26 code files (2 scripts, 11 dbt models, 6 dbt tests, 6 notebooks, 1 pytest file) and the Power BI project. I reviewed and directed every step.
+- **Who wrote the code:** Claude Code drafted all 28 code files (4 scripts, 11 dbt models, 6 dbt tests, 6 notebooks, 1 pytest file) and the Power BI project. I reviewed and directed every step.
 - **Time:** actual time [TBD], against an estimate without AI of [TBD].
-- **Mistakes caught:** 62 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
+- **Mistakes caught:** 71 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
 - **Mistakes that got published:** two reached GitHub before they were caught. An edit script emptied the README (restored in the next commit). And the docs said "49 data tests" when dbt's 49 passes included the models (there were 39 tests; now 47).
