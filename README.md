@@ -46,7 +46,8 @@ A customer is **lapsed** if their latest order came after a gap of 30+ days (the
 - `test` orders have no products and are left out of product analysis.
 - US sample from 2017: findings are about behaviour patterns, not Indian market size.
 - Reviews are not a random sample: unhappy users write more. Results show what complainers complain about.
-- The price data is one day in one city, not a trend.
+- Reviews were collected with google-play-scraper. Google's terms discourage scraping, so this is a grey area. To keep it responsible: no reviewer names, hashed IDs, one collection run only, and no review text is published here, only counts, shares and paraphrased examples. Details in [docs/data_collection_notes.md](docs/data_collection_notes.md).
+- The price data is one day in one city (Chennai, 8 pincodes), not a trend.
 
 ## How to run
 

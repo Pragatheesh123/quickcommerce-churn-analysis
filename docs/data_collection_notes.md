@@ -6,7 +6,7 @@
   - Google Play Terms of Service (dated 14 Oct 2026): no clause on scraping or automated access. It does say "You must not collect or harvest any personal data of any user of Google Play ... including account names". We store no names; review IDs are hashed.
   - Google Terms of Service (effective 30 Jul 2026, India): forbids "using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages (for example, robots.txt files ...)", and lists "scraping content that doesn't belong to you" as a reason Google may suspend access.
   - play.google.com/robots.txt disallows `/store/getreviews` and `/store/search`. google-play-scraper calls `/_/PlayStoreUi/data/batchexecute` instead, which robots.txt does not name. So it is not blocked word for word, but Google clearly does not want reviews crawled.
-  - **Decision: [TBD by Pragatheesh]** (keep with aggregates only / re-collect another way / drop Layer A)
+  - **Decision (Pragatheesh, 10 Dec 2026): keep the reviews.** Conditions: raw review text is never published (data/raw stays git-ignored); the README, memo and dashboard show only counts, shares and short paraphrased examples; no further collection runs; this grey area is stated openly in the README.
 - Run date: 10 Dec 2026
 - Package ids (checked on the Play Store): Zepto `com.zeptoconsumerapp`, Blinkit `com.grofers.customerapp`, Swiggy `in.swiggy.android`
 - Settings: country = in, lang = en, sort = newest, cut-off = 2025-12-01, 200 per request, 1 second pause
@@ -24,7 +24,8 @@
   - Decision per app: [TBD]
 - Basket: `data/reference/basket.csv`, 100 items drafted 10 Dec 2026. Each item still needs checking on all three apps (same brand and pack size). The 6 `fresh` items (eggs, onion, potato, tomato, banana) are store brands and cannot be brand-matched; compare them by pack size only, or drop them
 - Run date and time: [TBD]
-- Pincodes: [TBD]
+- City: Chennai (decided 10 Dec 2026)
+- Pincodes: `data/reference/pincodes.csv`, 4 central (T. Nagar 600017, Adyar 600020, Anna Nagar 600040, Perambur 600011) and 4 outer (Velachery 600042, Sholinganallur 600119, Porur 600116, Ambattur 600053). Still to check: all three apps deliver to each pincode. If one doesn't, swap in a nearby pincode and note it here
 - Method (Apify or Playwright): [TBD]
 - Rows collected, items matched on all three apps: [TBD]
 - Problems: [TBD]
