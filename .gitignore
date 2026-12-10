@@ -11,3 +11,4 @@ __pycache__/
 venv/
 .env
 dbt/.user.yml
+data/processed/

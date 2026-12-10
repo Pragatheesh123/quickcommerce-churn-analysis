@@ -84,7 +84,22 @@ dbt build --profiles-dir .
 
 ![Lapsed customers by usual gap](docs/charts/02_lapsed_by_usual_gap.png)
 
-Q3-Q7: [TBD]
+### Q3: Who is at risk now? ([notebook](notebooks/03_lapse_model.ipynb))
+
+Features use only orders before each customer's latest order. 60/20/20 split by customer. Metrics are on the 41,242 held-out test customers.
+
+| Model | ROC-AUC | PR-AUC | Precision, top 10% | Recall, top 10% |
+| --- | --- | --- | --- | --- |
+| Logistic regression (baseline) | 0.754 | 0.533 | 0.605 | 0.197 |
+| LightGBM | 0.765 | 0.546 | 0.613 | 0.200 |
+
+- 61% of the riskiest 10% lapsed, twice the 31% average. In the safest 10% it was 1%.
+- LightGBM beats the baseline only slightly. Most of the signal is simple: few orders and long recent gaps.
+- Top SHAP drivers: number of earlier orders, then average gap over the last 3 orders. Three customers are explained in plain English in the notebook.
+
+![Lapsed by risk decile](docs/charts/03_lapsed_by_risk_decile.png)
+
+Q4-Q7: [TBD]
 
 ## How I used AI
 
