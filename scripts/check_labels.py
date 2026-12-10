@@ -26,6 +26,8 @@ for i in labels.sample(frac=1, random_state=1).index:
     print(row.text)
     ai = [f'{n + 1} {t}' for n, t in enumerate(themes) if row[t] == 1]
     print('AI labels:', ', '.join(ai) if ai else 'none')
+    print('  1 late  2 missing/wrong item  3 quality/expired  4 refund/support  5 prices/fees')
+    print('  6 app/payment/address  7 rude delivery person  8 out of stock  9 no reason  10 cancelled')
     answer = input('Enter = right | correct numbers, e.g. "1 4" | s = skip | q = quit: ').strip()
     while answer not in ('', 's', 'q') and not all(x in valid for x in answer.split()):
         answer = input('Type numbers 1-10 with spaces, or Enter / s / q: ').strip()
