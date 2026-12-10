@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_user_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+
+  - name: int_order_items
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+
+  - name: mart_user_features
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: lapsed
+        tests: [not_null]
+      - name: latest_gap
+        tests: [not_null]
+      - name: avg_basket
+        tests: [not_null]
+      - name: reorder_rate
+        tests: [not_null]
+
+  - name: mart_retention
+    columns:
+      - name: order_number
+        tests: [unique, not_null]

@@ -64,7 +64,26 @@ dbt build --profiles-dir .
 
 ## Results
 
-[TBD]
+### Q1: Who is lapsing, and when? ([notebook](notebooks/01_retention_lapse.ipynb))
+
+- About 23% of orders 2-4 come after a 30+ day gap, falling to 12.8% at order 10 and 4.9% at order 20 (11.5% across all repeat orders).
+- 47.1% of customers with 4-5 orders are lapsed, against 2.4% of those with 41-100. Customers with 4-10 orders are 71.2% of all lapsed customers.
+- 53.7% of customers reach order 10, 26.2% reach order 20.
+- Caution: part of the drop is selection. Customers who reach high order numbers were frequent buyers to begin with.
+
+![Lapse rate by order number](docs/charts/01_lapse_rate_by_order.png)
+
+### Q2: How do lapsing customers differ? ([notebook](notebooks/02_segments_rfm.ipynb))
+
+- Timing is the clearest signal. 8.4% of customers who usually order within a week are lapsed, against 55.2% of those who usually wait 22-30 days.
+- Lapsing repeats: 35.8% of lapsed customers' earlier orders already came after a 30+ day gap (loyal: 17.1%).
+- Drift shows before the lapse: among customers with 11+ orders, lapsed customers' last 3 gaps were 2.0-3.8 days longer than their own average (loyal: 0.2-0.4).
+- Basket size, department mix and reorder rate barely differ once order count is held equal.
+- RFM segments: Loyal weekly 12.7%, Regular 30.3%, New & active 15.3%, Drifting 11.0%, Lapsed 30.6%. **Drifting** (latest gap 21-29 days) is the win-back target.
+
+![Lapsed customers by usual gap](docs/charts/02_lapsed_by_usual_gap.png)
+
+Q3-Q7: [TBD]
 
 ## How I used AI
 
