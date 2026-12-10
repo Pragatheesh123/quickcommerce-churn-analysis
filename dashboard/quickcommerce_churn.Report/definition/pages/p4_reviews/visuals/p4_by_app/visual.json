@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_by_app",
   "position": {
     "x": 16,
     "y": 190,
     "z": 1000,
-    "width": 405,
     "height": 462,
+    "width": 405,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "theme_share_by_app.theme",
               "nativeQueryRef": "theme",
+              "active": true,
               "displayName": "Theme"
             }
           ]
@@ -96,8 +97,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

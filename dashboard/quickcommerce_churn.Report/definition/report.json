@@ -1,21 +1,21 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY26SU11",
       "reportVersionAtImport": {
-        "visual": "2.4.0",
-        "page": "2.0.0",
-        "report": "3.0.0"
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
       },
       "type": "SharedResources"
     },
     "customTheme": {
       "name": "quickcommerce_theme.json",
       "reportVersionAtImport": {
-        "visual": "2.4.0",
-        "page": "2.0.0",
-        "report": "3.0.0"
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
       },
       "type": "RegisteredResources"
     }
@@ -43,5 +43,12 @@
         }
       ]
     }
-  ]
+  ],
+  "settings": {
+    "useEnhancedTooltips": false,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "linguisticSchemaSyncVersion": 2
 }

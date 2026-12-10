@@ -1,14 +1,17 @@
 table retention
+	lineageTag: 76a9ec49-82a8-455a-8a60-561c3280cb3b
 
 	column order_number
 		dataType: int64
 		formatString: 0
+		lineageTag: 86d2f293-c047-498b-8c0d-5841a6f28330
 		summarizeBy: none
 		sourceColumn: order_number
 
 	column share_reaching
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 201af3b5-cbba-43da-9edb-232d78feb215
 		summarizeBy: none
 		sourceColumn: share_reaching
 
@@ -25,3 +28,4 @@ table retention
 				    Kept
 
 	annotation PBI_ResultType = Table
+

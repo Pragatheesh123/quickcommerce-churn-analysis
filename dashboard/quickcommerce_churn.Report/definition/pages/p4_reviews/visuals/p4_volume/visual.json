@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_volume",
   "position": {
     "x": 858,
     "y": 286,
     "z": 1000,
-    "width": 406,
     "height": 366,
+    "width": 406,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "apps.app_label",
               "nativeQueryRef": "app_label",
+              "active": true,
               "displayName": "App"
             }
           ]
@@ -77,8 +78,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

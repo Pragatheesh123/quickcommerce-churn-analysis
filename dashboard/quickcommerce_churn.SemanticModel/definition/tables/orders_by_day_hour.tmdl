@@ -1,28 +1,35 @@
 table orders_by_day_hour
+	lineageTag: df73c83d-caf2-492c-b85f-3abcdb76f8cc
 
 	measure 'Share of orders' = DIVIDE(SUM(orders_by_day_hour[n_orders]), CALCULATE(SUM(orders_by_day_hour[n_orders]), ALL(orders_by_day_hour[order_hour_of_day])))
 		formatString: 0.0%
+		lineageTag: 038573b0-6c4b-496e-b1e4-030fe5066423
 
 	measure 'Daytime share' = DIVIDE(CALCULATE(SUM(orders_by_day_hour[n_orders]), orders_by_day_hour[order_hour_of_day] >= 9, orders_by_day_hour[order_hour_of_day] <= 17), SUM(orders_by_day_hour[n_orders]))
 		formatString: 0%
+		lineageTag: 446f3620-2029-4ac4-b705-e6f64f6ca861
 
 	measure 'Hour colour' = IF(SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) >= 9 && SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) <= 17, "#1F3A5F", "#D5DBE3")
+		lineageTag: 5e955c14-fc00-4f5b-b235-bdd678cb2e87
 
 	column order_dow
 		dataType: int64
 		formatString: 0
+		lineageTag: aa07914b-503e-4adb-bc3d-d6d7d6502757
 		summarizeBy: none
 		sourceColumn: order_dow
 
 	column order_hour_of_day
 		dataType: int64
 		formatString: 0
+		lineageTag: 920ee786-5b07-4b01-b5f2-a2747dc3723d
 		summarizeBy: none
 		sourceColumn: order_hour_of_day
 
 	column n_orders
 		dataType: int64
 		formatString: #,0
+		lineageTag: 55577636-d2c4-44e1-a13a-87658b2731bc
 		summarizeBy: sum
 		sourceColumn: n_orders
 
@@ -38,3 +45,4 @@ table orders_by_day_hour
 				    Kept
 
 	annotation PBI_ResultType = Table
+

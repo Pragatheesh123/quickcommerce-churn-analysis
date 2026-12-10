@@ -1,15 +1,19 @@
 table risk_drivers
+	lineageTag: 469b210b-6384-4f78-b542-307407a83649
 
 	measure 'Driver colour' = IF(SELECTEDVALUE(risk_drivers[driver]) IN {"30+ day gaps", "Days from order 2 to 3", "Days from order 1 to 2"}, "#1F3A5F", "#D5DBE3")
+		lineageTag: 7d2d17ef-29cc-462e-8919-c62ffe0bedb8
 
 	column driver
 		dataType: string
+		lineageTag: e55b55b6-a885-4544-9412-a642ec1b5c6e
 		summarizeBy: none
 		sourceColumn: driver
 
 	column mean_abs_shap
 		dataType: double
 		formatString: 0.00
+		lineageTag: e993c315-dace-428b-a00a-e27f1a672378
 		summarizeBy: none
 		sourceColumn: mean_abs_shap
 
@@ -26,3 +30,4 @@ table risk_drivers
 				    Kept
 
 	annotation PBI_ResultType = Table
+

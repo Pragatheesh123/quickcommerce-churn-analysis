@@ -1,25 +1,32 @@
 table ab_sample_size
+	lineageTag: c29df3ab-5656-459f-9a08-2b8c29f582db
 
 	measure 'Lapse after day 20' = DIVIDE(MAX(ab_sample_size[lapse_now_pct]), 100)
 		formatString: 0%
+		lineageTag: e398792d-3d1a-4844-b7e9-b245cebe0c03
 
 	measure 'Customers per group' = CALCULATE(SUM(ab_sample_size[n_per_arm]), ab_sample_size[drop_pts] = 2)
 		formatString: #,0
+		lineageTag: d86645d8-9013-4cd3-aacd-c9de95aa9646
 
 	measure 'Customers in total' = CALCULATE(SUM(ab_sample_size[n_total]), ab_sample_size[drop_pts] = 2)
 		formatString: #,0
+		lineageTag: c2fcc1ac-8e6c-49dc-9f73-4591e7ba7d91
 
 	measure 'Drop colour' = IF(SELECTEDVALUE(ab_sample_size[drop_pts]) = 2, "#1F3A5F", "#D5DBE3")
+		lineageTag: dec66829-99c7-46e3-9510-9df069306b84
 
 	column drop_pts
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 462f3e47-34d2-4416-a342-10049d51d277
 		summarizeBy: none
 		sourceColumn: drop_pts
-		isHidden
 
 	column drop_label
 		dataType: string
+		lineageTag: fa786d0f-8742-4cab-aded-bd3931f5b32a
 		summarizeBy: none
 		sourceColumn: drop_label
 		sortByColumn: drop_pts
@@ -27,18 +34,21 @@ table ab_sample_size
 	column lapse_now_pct
 		dataType: double
 		formatString: 0.0
+		lineageTag: 2013e834-06bd-4209-81af-1001b28a31ad
 		summarizeBy: none
 		sourceColumn: lapse_now_pct
 
 	column n_per_arm
 		dataType: int64
 		formatString: #,0
+		lineageTag: 134d47a5-eb9f-488c-a271-8052a841a75d
 		summarizeBy: sum
 		sourceColumn: n_per_arm
 
 	column n_total
 		dataType: int64
 		formatString: #,0
+		lineageTag: 68ff245e-3202-4d89-bab5-c71d0c0a7f69
 		summarizeBy: sum
 		sourceColumn: n_total
 
@@ -55,3 +65,4 @@ table ab_sample_size
 				    Kept
 
 	annotation PBI_ResultType = Table
+

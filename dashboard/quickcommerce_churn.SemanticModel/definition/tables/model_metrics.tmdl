@@ -1,16 +1,20 @@
 table model_metrics
+	lineageTag: bef73e32-5942-4f03-80b2-60361213a224
 
 	measure 'LightGBM AUC' = CALCULATE(MAX(model_metrics[roc_auc]), model_metrics[model] = "LightGBM")
 		formatString: 0.000
+		lineageTag: 55fd84f8-bee3-4b71-9822-fff15c41c47b
 
 	column model
 		dataType: string
+		lineageTag: fe808d6f-055e-4fdd-a010-b87034fc9d12
 		summarizeBy: none
 		sourceColumn: model
 
 	column roc_auc
 		dataType: double
 		formatString: 0.000
+		lineageTag: c801a3f1-0438-4b22-b805-3293e7ef25d8
 		summarizeBy: none
 		sourceColumn: roc_auc
 
@@ -26,3 +30,4 @@ table model_metrics
 				    Kept
 
 	annotation PBI_ResultType = Table
+

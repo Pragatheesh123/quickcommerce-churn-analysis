@@ -1,4 +1,6 @@
 /// Folder with the dashboard CSVs. Change it if the repo is somewhere else (Transform data > Edit parameters)
 expression DataFolder = "D:\projects\churn analysis\dashboard\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 07f69ed5-68e6-4ace-a5a9-a0fbb652025c
 
 	annotation PBI_ResultType = Text
+

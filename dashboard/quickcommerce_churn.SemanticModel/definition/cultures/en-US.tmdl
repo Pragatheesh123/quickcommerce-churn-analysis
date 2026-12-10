@@ -1,0 +1,326 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "lapsed_by_cohort.cohort": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "lapsed_by_cohort",
+			          "ConceptualProperty": "cohort"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Orders placed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "lapsed_by_usual_gap.band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "lapsed_by_usual_gap",
+			          "ConceptualProperty": "band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Usual gap (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "retention.order_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "retention",
+			          "ConceptualProperty": "order_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Order number": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk_deciles.decile": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "risk_deciles",
+			          "ConceptualProperty": "decile"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Risk group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "risk_drivers.driver": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "risk_drivers",
+			          "ConceptualProperty": "driver"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Signal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "lapsed_by_early_gaps.early_gaps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "lapsed_by_early_gaps",
+			          "ConceptualProperty": "early_gaps"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "30+ day gaps in first 3 orders": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bundles.product_a": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bundles",
+			          "ConceptualProperty": "product_a"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Product A": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bundles.product_b": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bundles",
+			          "ConceptualProperty": "product_b"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Product B": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "orders_by_day_hour.order_dow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "orders_by_day_hour",
+			          "ConceptualProperty": "order_dow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "orders_by_day_hour.order_hour_of_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "orders_by_day_hour",
+			          "ConceptualProperty": "order_hour_of_day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hour": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ab_sample_size.drop_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ab_sample_size",
+			          "ConceptualProperty": "drop_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Smallest drop to detect": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "apps.app_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "apps",
+			          "ConceptualProperty": "app_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "App": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "theme_share_by_app.theme": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "theme_share_by_app",
+			          "ConceptualProperty": "theme"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Theme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "zepto_theme_by_month.theme": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "zepto_theme_by_month",
+			          "ConceptualProperty": "theme"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Theme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "zepto_theme_by_month.review_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "zepto_theme_by_month",
+			          "ConceptualProperty": "review_month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

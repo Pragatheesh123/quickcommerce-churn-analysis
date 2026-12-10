@@ -1,24 +1,29 @@
 table bundles
+	lineageTag: ebc8f01c-1054-4048-8070-3a6ca3e4fb33
 
 	column rank
 		dataType: int64
 		formatString: 0
+		lineageTag: 6027c2ec-a481-488e-a60e-c66524c093c7
 		summarizeBy: none
 		sourceColumn: rank
 
 	column product_a
 		dataType: string
+		lineageTag: 75bb041f-429c-4d58-81bd-4b64c5154b9e
 		summarizeBy: none
 		sourceColumn: product_a
 
 	column product_b
 		dataType: string
+		lineageTag: 21b78321-02c9-43d2-b85c-92b4a80127f6
 		summarizeBy: none
 		sourceColumn: product_b
 
 	column n_customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: 6e2ab568-d2aa-44da-8d8f-bd78964e0ab0
 		summarizeBy: sum
 		sourceColumn: n_customers
 
@@ -35,3 +40,4 @@ table bundles
 				    Kept
 
 	annotation PBI_ResultType = Table
+

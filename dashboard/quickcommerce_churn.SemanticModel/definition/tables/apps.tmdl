@@ -1,7 +1,9 @@
 table apps
+	lineageTag: 89d4cb43-6917-43c1-946c-bf5e0c0ed9b4
 
 	column app_label
 		dataType: string
+		lineageTag: 5887cb57-cfba-42ca-bb71-a7c48e7901d7
 		summarizeBy: none
 		sourceColumn: app_label
 
@@ -18,3 +20,4 @@ table apps
 				    Kept
 
 	annotation PBI_ResultType = Table
+

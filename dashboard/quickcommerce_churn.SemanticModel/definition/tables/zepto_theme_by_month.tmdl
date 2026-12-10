@@ -1,24 +1,29 @@
 table zepto_theme_by_month
+	lineageTag: 6b9732ad-3203-492c-aab4-5fd7b9990423
 
 	column app_label
 		dataType: string
+		lineageTag: 0b6f52b4-f2fa-4eef-ac59-1963b23d8490
 		summarizeBy: none
 		sourceColumn: app_label
 
 	column review_month
 		dataType: dateTime
 		formatString: mmm yy
+		lineageTag: 8f9d3e5e-f893-4c2d-99a9-7beda77ec6c7
 		summarizeBy: none
 		sourceColumn: review_month
 
 	column theme
 		dataType: string
+		lineageTag: 71f3911a-6c43-48ec-b25e-860711646e7c
 		summarizeBy: none
 		sourceColumn: theme
 
 	column share_pct
 		dataType: double
 		formatString: 0.0
+		lineageTag: 4e05e855-8192-4549-972b-57c4caec437b
 		summarizeBy: none
 		sourceColumn: share_pct
 
@@ -35,3 +40,4 @@ table zepto_theme_by_month
 				    Kept
 
 	annotation PBI_ResultType = Table
+

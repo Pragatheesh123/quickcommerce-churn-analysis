@@ -1,16 +1,20 @@
 table lapsed_by_early_gaps
+	lineageTag: 8dfdfe1c-65d1-47a6-99bf-4cf45f5b3129
 
 	measure 'Early gap colour' = IF(SELECTEDVALUE(lapsed_by_early_gaps[early_lapses]) >= 1, "#1F3A5F", "#D5DBE3")
+		lineageTag: 368c4e49-1636-4fd7-8d95-13721a3f29b8
 
 	column early_lapses
 		dataType: double
+		isHidden
 		formatString: 0
+		lineageTag: 6eff6772-3145-4beb-a2aa-f55c2137bbbc
 		summarizeBy: none
 		sourceColumn: early_lapses
-		isHidden
 
 	column early_gaps
 		dataType: string
+		lineageTag: 410ef0c2-3a50-44d3-88a8-dc0ec7a38a0f
 		summarizeBy: none
 		sourceColumn: early_gaps
 		sortByColumn: early_lapses
@@ -18,18 +22,21 @@ table lapsed_by_early_gaps
 	column customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: fa6e4924-fc7b-4618-a487-9eab50bcac32
 		summarizeBy: sum
 		sourceColumn: customers
 
 	column lapsed_customers
 		dataType: double
 		formatString: #,0
+		lineageTag: 75056f44-0cc0-4b83-b125-ef74a4d27cfb
 		summarizeBy: sum
 		sourceColumn: lapsed_customers
 
 	column lapsed_share
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 5331ccac-9737-4c2f-abcc-48cc49da6d68
 		summarizeBy: none
 		sourceColumn: lapsed_share
 
@@ -46,3 +53,4 @@ table lapsed_by_early_gaps
 				    Kept
 
 	annotation PBI_ResultType = Table
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_retention",
   "position": {
     "x": 858,
     "y": 190,
     "z": 1000,
-    "width": 406,
     "height": 462,
+    "width": 406,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "retention.order_number",
               "nativeQueryRef": "order_number",
+              "active": true,
               "displayName": "Order number"
             }
           ]
