@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3_heatmap",
+  "position": {
+    "x": 20,
+    "y": 70,
+    "z": 1000,
+    "width": 1240,
+    "height": 300,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "orders_by_day_hour"
+                    }
+                  },
+                  "Property": "order_dow"
+                }
+              },
+              "queryRef": "orders_by_day_hour.order_dow",
+              "nativeQueryRef": "order_dow",
+              "displayName": "order dow"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "orders_by_day_hour"
+                    }
+                  },
+                  "Property": "order_hour_of_day"
+                }
+              },
+              "queryRef": "orders_by_day_hour.order_hour_of_day",
+              "nativeQueryRef": "order_hour_of_day",
+              "displayName": "order hour of day"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "orders_by_day_hour"
+                        }
+                      },
+                      "Property": "demand_index"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(orders_by_day_hour.demand_index)",
+              "nativeQueryRef": "Sum of demand_index",
+              "displayName": "demand index"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "orders_by_day_hour"
+                        }
+                      },
+                      "Property": "Heat colour"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Sum(orders_by_day_hour.demand_index)"
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Demand index by day (rows) and hour (columns): 1.0 = an average hour, darker = busier'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3_ab",
+  "position": {
+    "x": 960,
+    "y": 390,
+    "z": 1000,
+    "width": 300,
+    "height": 310,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ab_sample_size"
+                    }
+                  },
+                  "Property": "drop_pts"
+                }
+              },
+              "queryRef": "ab_sample_size.drop_pts",
+              "nativeQueryRef": "drop_pts",
+              "displayName": "drop pts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ab_sample_size"
+                    }
+                  },
+                  "Property": "n_per_arm"
+                }
+              },
+              "queryRef": "ab_sample_size.n_per_arm",
+              "nativeQueryRef": "n_per_arm",
+              "displayName": "n per arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ab_sample_size"
+                    }
+                  },
+                  "Property": "n_total"
+                }
+              },
+              "queryRef": "ab_sample_size.n_total",
+              "nativeQueryRef": "n_total",
+              "displayName": "n total"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Day-20 reminder A/B test: customers needed (designed, not run)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

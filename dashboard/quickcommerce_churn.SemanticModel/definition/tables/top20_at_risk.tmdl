@@ -1,0 +1,43 @@
+table top20_at_risk
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: user_id
+
+	column risk
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: risk
+
+	column n_prior_orders
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: n_prior_orders
+
+	column avg_gap_last3
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: avg_gap_last3
+
+	column main_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: main_reason
+
+	partition top20_at_risk = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "top20_at_risk.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"user_id", Int64.Type}, {"risk", type number}, {"n_prior_orders", Int64.Type}, {"avg_gap_last3", type number}, {"main_reason", type text}}, "en-US"),
+				    Kept = Table.SelectColumns(Types, {"user_id", "risk", "n_prior_orders", "avg_gap_last3", "main_reason"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

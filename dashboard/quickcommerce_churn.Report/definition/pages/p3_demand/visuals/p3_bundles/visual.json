@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3_bundles",
+  "position": {
+    "x": 460,
+    "y": 390,
+    "z": 1000,
+    "width": 480,
+    "height": 310,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bundles"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "bundles.rank",
+              "nativeQueryRef": "rank",
+              "displayName": "rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bundles"
+                    }
+                  },
+                  "Property": "product_a"
+                }
+              },
+              "queryRef": "bundles.product_a",
+              "nativeQueryRef": "product_a",
+              "displayName": "product a"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bundles"
+                    }
+                  },
+                  "Property": "product_b"
+                }
+              },
+              "queryRef": "bundles.product_b",
+              "nativeQueryRef": "product_b",
+              "displayName": "product b"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bundles"
+                    }
+                  },
+                  "Property": "n_customers"
+                }
+              },
+              "queryRef": "bundles.n_customers",
+              "nativeQueryRef": "n_customers",
+              "displayName": "n customers"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bundles"
+                    }
+                  },
+                  "Property": "lift"
+                }
+              },
+              "queryRef": "bundles.lift",
+              "nativeQueryRef": "lift",
+              "displayName": "lift"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 10 product pairs from different aisles, by lift'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

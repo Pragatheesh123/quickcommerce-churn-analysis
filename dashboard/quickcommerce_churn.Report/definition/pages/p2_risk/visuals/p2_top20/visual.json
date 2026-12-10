@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2_top20",
+  "position": {
+    "x": 660,
+    "y": 410,
+    "z": 1000,
+    "width": 600,
+    "height": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top20_at_risk"
+                    }
+                  },
+                  "Property": "user_id"
+                }
+              },
+              "queryRef": "top20_at_risk.user_id",
+              "nativeQueryRef": "user_id",
+              "displayName": "user id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top20_at_risk"
+                    }
+                  },
+                  "Property": "risk"
+                }
+              },
+              "queryRef": "top20_at_risk.risk",
+              "nativeQueryRef": "risk",
+              "displayName": "risk"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top20_at_risk"
+                    }
+                  },
+                  "Property": "n_prior_orders"
+                }
+              },
+              "queryRef": "top20_at_risk.n_prior_orders",
+              "nativeQueryRef": "n_prior_orders",
+              "displayName": "n prior orders"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top20_at_risk"
+                    }
+                  },
+                  "Property": "avg_gap_last3"
+                }
+              },
+              "queryRef": "top20_at_risk.avg_gap_last3",
+              "nativeQueryRef": "avg_gap_last3",
+              "displayName": "avg gap last3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top20_at_risk"
+                    }
+                  },
+                  "Property": "main_reason"
+                }
+              },
+              "queryRef": "top20_at_risk.main_reason",
+              "nativeQueryRef": "main_reason",
+              "displayName": "main reason"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'20 riskiest test customers and their main reason'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

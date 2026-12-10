@@ -16,7 +16,7 @@ I analysed 3.4M grocery orders from 206,000 customers (public Instacart data) an
 
 What I'd tell an app: watch the gap from day 20, focus on the first 10 orders, and fix refunds before paying to win people back.
 
-Built with SQL (DuckDB + dbt, 49 data tests), Python and Power BI. I used AI throughout and logged every mistake it made and how it was caught: 27 so far.
+Built with SQL (DuckDB + dbt, 49 data tests), Python and Power BI. I used AI throughout and logged every mistake it made and how it was caught: 31 so far.
 
 Code, memo and dashboard: https://github.com/Pragatheesh123/quickcommerce-churn-analysis
 

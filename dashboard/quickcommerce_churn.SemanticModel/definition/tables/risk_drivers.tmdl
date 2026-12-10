@@ -1,0 +1,26 @@
+table risk_drivers
+
+	column driver
+		dataType: string
+		summarizeBy: none
+		sourceColumn: driver
+
+	column mean_abs_shap
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: mean_abs_shap
+
+	partition risk_drivers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "risk_drivers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"driver", type text}, {"mean_abs_shap", type number}}, "en-US"),
+				    Result = Table.FirstN(Types, 10),
+				    Kept = Table.SelectColumns(Result, {"driver", "mean_abs_shap"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,43 @@
+table zepto_theme_by_month
+
+	column app_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: app_label
+
+	column review_month
+		dataType: dateTime
+		formatString: mmm yy
+		summarizeBy: none
+		sourceColumn: review_month
+
+	column complaints
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: complaints
+
+	column theme
+		dataType: string
+		summarizeBy: none
+		sourceColumn: theme
+
+	column share_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: share_pct
+
+	partition zepto_theme_by_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "theme_share_by_month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"app_label", type text}, {"review_month", type datetime}, {"complaints", Int64.Type}, {"theme", type text}, {"share_pct", type number}}, "en-US"),
+				    Result = Table.SelectRows(Types, each [app_label] = "Zepto"),
+				    Kept = Table.SelectColumns(Result, {"app_label", "review_month", "complaints", "theme", "share_pct"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

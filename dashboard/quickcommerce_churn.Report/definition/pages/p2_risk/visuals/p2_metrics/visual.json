@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2_metrics",
+  "position": {
+    "x": 20,
+    "y": 410,
+    "z": 1000,
+    "width": 620,
+    "height": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metrics"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "model_metrics.model",
+              "nativeQueryRef": "model",
+              "displayName": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metrics"
+                    }
+                  },
+                  "Property": "roc_auc"
+                }
+              },
+              "queryRef": "model_metrics.roc_auc",
+              "nativeQueryRef": "roc_auc",
+              "displayName": "roc auc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metrics"
+                    }
+                  },
+                  "Property": "pr_auc"
+                }
+              },
+              "queryRef": "model_metrics.pr_auc",
+              "nativeQueryRef": "pr_auc",
+              "displayName": "pr auc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metrics"
+                    }
+                  },
+                  "Property": "precision_top10"
+                }
+              },
+              "queryRef": "model_metrics.precision_top10",
+              "nativeQueryRef": "precision_top10",
+              "displayName": "precision top10"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_metrics"
+                    }
+                  },
+                  "Property": "recall_top10"
+                }
+              },
+              "queryRef": "model_metrics.recall_top10",
+              "nativeQueryRef": "recall_top10",
+              "displayName": "recall top10"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model scores on 41,242 held-out customers'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

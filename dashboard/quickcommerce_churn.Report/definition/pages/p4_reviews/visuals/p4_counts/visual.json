@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p4_counts",
+  "position": {
+    "x": 660,
+    "y": 420,
+    "z": 1000,
+    "width": 600,
+    "height": 150,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "review_counts"
+                    }
+                  },
+                  "Property": "app_label"
+                }
+              },
+              "queryRef": "review_counts.app_label",
+              "nativeQueryRef": "app_label",
+              "displayName": "app label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "review_counts"
+                    }
+                  },
+                  "Property": "reviews"
+                }
+              },
+              "queryRef": "review_counts.reviews",
+              "nativeQueryRef": "reviews",
+              "displayName": "reviews"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "review_counts"
+                    }
+                  },
+                  "Property": "complaints"
+                }
+              },
+              "queryRef": "review_counts.complaints",
+              "nativeQueryRef": "complaints",
+              "displayName": "complaints"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "review_counts"
+                    }
+                  },
+                  "Property": "complaint_pct"
+                }
+              },
+              "queryRef": "review_counts.complaint_pct",
+              "nativeQueryRef": "complaint_pct",
+              "displayName": "complaint %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reviews collected (Dec 2025 - Dec 2026)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

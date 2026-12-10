@@ -1,0 +1,50 @@
+table ab_sample_size
+
+	column drop_pts
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: drop_pts
+
+	column lapse_now_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: lapse_now_pct
+
+	column lapse_target_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: lapse_target_pct
+
+	column n_per_arm
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_per_arm
+
+	column n_formula_check
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_formula_check
+
+	column n_total
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_total
+
+	partition ab_sample_size = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "ab_sample_size.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"drop_pts", Int64.Type}, {"lapse_now_pct", type number}, {"lapse_target_pct", type number}, {"n_per_arm", Int64.Type}, {"n_formula_check", Int64.Type}, {"n_total", Int64.Type}}, "en-US"),
+				    Kept = Table.SelectColumns(Types, {"drop_pts", "lapse_now_pct", "lapse_target_pct", "n_per_arm", "n_formula_check", "n_total"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,4 @@
+/// Folder with the dashboard CSVs. Change it if the repo is somewhere else (Transform data > Edit parameters)
+expression DataFolder = "D:\projects\churn analysis\dashboard\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

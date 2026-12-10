@@ -12,3 +12,7 @@ venv/
 .env
 dbt/.user.yml
 data/processed/
+
+# Power BI local files (settings and data cache)
+dashboard/**/.pbi/localSettings.json
+dashboard/**/.pbi/cache.abf
