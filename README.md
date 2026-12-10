@@ -57,7 +57,7 @@ A customer is **lapsed** if their latest order came after a gap of 30+ days (the
 
 ## How to run
 
-Tested on Python 3.13. Download the Kaggle zip and unzip the six CSVs into `data/raw/`.
+Tested on Python 3.13 with the package versions pinned in `requirements.txt`. On 10 Dec 2026 these commands were run end to end in a fresh clone with a new environment: everything passed and the dashboard tables came out the same. Download the Kaggle zip and unzip the six CSVs into `data/raw/`.
 
 ```
 python -m venv .venv

@@ -302,9 +302,9 @@ quickcommerce-churn/
 
 ## 11. Definition of done (acceptance criteria)
 
-- [ ] Repo runs from scratch with documented commands (`pip install -r requirements.txt`, load script, `dbt build`, notebooks).
+- [x] Repo runs from scratch with documented commands (`pip install -r requirements.txt`, load script, `dbt build`, notebooks).
 - [x] All dbt tests and pytest checks pass.
-- [ ] Every number in README, memo and dashboard traces to a notebook cell or SQL model.
+- [x] Every number in README, memo and dashboard traces to a notebook cell or SQL model.
 - [x] Data limits (section 4) stated in the README.
 - [x] Model metrics reported on a held-out test set, with a logistic baseline for comparison.
 - [x] A/B test labelled "designed, not run".
