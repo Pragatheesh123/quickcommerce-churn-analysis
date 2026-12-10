@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_early",
   "position": {
-    "x": 816,
-    "y": 214,
+    "x": 437,
+    "y": 188,
     "z": 1000,
-    "width": 448,
-    "height": 490,
+    "width": 405,
+    "height": 464,
     "tabOrder": 1000
   },
   "visual": {
@@ -52,7 +52,7 @@
               },
               "queryRef": "Sum(lapsed_by_early_gaps.lapsed_share)",
               "nativeQueryRef": "Sum of lapsed_share",
-              "displayName": "Share lapsed"
+              "displayName": "Went quiet"
             }
           ]
         }
@@ -84,6 +84,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }
@@ -123,7 +130,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -132,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#374151'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -187,7 +194,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share who went quiet, by 30+ day gaps in the first 3 orders'"
+                  "Value": "'Went quiet, by 30+ day gaps in first 3 orders'"
                 }
               }
             }

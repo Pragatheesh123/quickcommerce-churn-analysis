@@ -1,0 +1,33 @@
+table all_themes_by_app
+
+	measure 'Blinkit no reason' = DIVIDE(CALCULATE(SUM(all_themes_by_app[share_pct]), all_themes_by_app[app_label] = "Blinkit", all_themes_by_app[theme] = "No reason given"), 100)
+		formatString: 0%
+
+	column app_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: app_label
+
+	column theme
+		dataType: string
+		summarizeBy: none
+		sourceColumn: theme
+
+	column share_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: share_pct
+
+	partition all_themes_by_app = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "theme_share_by_app.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"app_label", type text}, {"theme", type text}, {"share_pct", type number}}, "en-US"),
+				    Kept = Table.SelectColumns(Types, {"app_label", "theme", "share_pct"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

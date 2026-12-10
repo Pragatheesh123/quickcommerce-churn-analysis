@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 2
+          },
+          "nodeIndex": "ab_sample_size",
+          "nodeLineageTag": "f0ef0512-f8ad-4a26-b57e-b41dab5cfb35",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 62
+          },
+          "nodeIndex": "all_themes_by_app",
+          "nodeLineageTag": "511f607e-1b72-40ab-8865-435f8be30b97",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 62
+          },
+          "nodeIndex": "bundles",
+          "nodeLineageTag": "2023c2ac-e26a-4631-93e2-93ed7d501ca1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 74
+          },
+          "nodeIndex": "complaints_by_month",
+          "nodeLineageTag": "27053307-1671-4c5c-8e37-4bf0c799367c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 0
+          },
+          "nodeIndex": "lapsed_by_cohort",
+          "nodeLineageTag": "5efb4db6-258b-4c14-9ad2-14c98517b334",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 38
+          },
+          "nodeIndex": "lapsed_by_early_gaps",
+          "nodeLineageTag": "84fac4e0-2d7a-42ef-a0c5-ebff4eb3ef53",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 50
+          },
+          "nodeIndex": "lapsed_by_usual_gap",
+          "nodeLineageTag": "ee42bf99-36fb-4eca-83be-71ebc1aca5bf",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 74
+          },
+          "nodeIndex": "model_metrics",
+          "nodeLineageTag": "30c40b82-fd25-41a5-a754-1ddbe89cbd18",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 38
+          },
+          "nodeIndex": "orders_by_day_hour",
+          "nodeLineageTag": "5c9f2e10-0bdf-4d21-a026-201f84c5ddc8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 86
+          },
+          "nodeIndex": "retention",
+          "nodeLineageTag": "3e4fdf68-8ecb-41df-b263-033d9bb8989f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 26
+          },
+          "nodeIndex": "risk_deciles",
+          "nodeLineageTag": "7f3fb30a-e7aa-4834-ba57-f65841bc06df",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 74
+          },
+          "nodeIndex": "risk_drivers",
+          "nodeLineageTag": "ec3c7fa7-31be-417d-8db2-6317db689bd5",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 38
+          },
+          "nodeIndex": "theme_share_by_app",
+          "nodeLineageTag": "0dc52ca2-f0a0-4b3e-bc82-8e130050dc60",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 62
+          },
+          "nodeIndex": "zepto_theme_by_month",
+          "nodeLineageTag": "2418f127-b2dd-467c-8303-75fe4c9f6f34",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_zepto",
   "position": {
-    "x": 816,
-    "y": 398,
+    "x": 437,
+    "y": 272,
     "z": 1000,
-    "width": 448,
-    "height": 306,
+    "width": 405,
+    "height": 380,
     "tabOrder": 1000
   },
   "visual": {
@@ -87,6 +87,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -98,6 +105,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }
@@ -112,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F6DB0'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }
@@ -153,7 +167,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C77C1E'"
+                      "Value": "'#C9A227'"
                     }
                   }
                 }
@@ -194,7 +208,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F9E89'"
+                      "Value": "'#7A9CC6'"
                     }
                   }
                 }
@@ -235,7 +249,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#475569'"
+                      "Value": "'#A05C7B'"
                     }
                   }
                 }

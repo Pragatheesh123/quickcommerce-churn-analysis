@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "quickcommerce_churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f225c05c-779c-4582-9192-578ec460c50c"
+  }
+}

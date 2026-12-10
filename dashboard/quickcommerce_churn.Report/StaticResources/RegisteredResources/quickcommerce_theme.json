@@ -1,11 +1,10 @@
 {
   "name": "Quick-commerce",
   "dataColors": [
-    "#2F6DB0",
-    "#C77C1E",
-    "#1F9E89",
-    "#475569",
     "#1F3A5F",
+    "#C9A227",
+    "#7A9CC6",
+    "#A05C7B",
     "#9AA5B1"
   ],
   "background": "#FFFFFF",
@@ -14,17 +13,17 @@
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
+      "fontSize": 13,
       "color": "#111827"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#4B5563"
+      "fontSize": 11,
+      "color": "#374151"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 32,
+      "fontSize": 34,
       "color": "#1F3A5F"
     }
   },
@@ -79,7 +78,7 @@
                 "color": "#111827"
               }
             },
-            "fontSize": 12,
+            "fontSize": 13,
             "fontFamily": "Segoe UI Semibold"
           }
         ],
@@ -171,7 +170,7 @@
                 "color": "#1F3A5F"
               }
             },
-            "fontSize": 32,
+            "fontSize": 34,
             "fontFamily": "Segoe UI Semibold"
           }
         ],
@@ -179,10 +178,10 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#6B7280"
+                "color": "#4B5563"
               }
             },
-            "fontSize": 11,
+            "fontSize": 12,
             "fontFamily": "Segoe UI"
           }
         ]

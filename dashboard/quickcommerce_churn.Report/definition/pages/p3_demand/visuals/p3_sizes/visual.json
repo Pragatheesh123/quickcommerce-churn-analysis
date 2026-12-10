@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_sizes",
   "position": {
-    "x": 352,
-    "y": 214,
+    "x": 16,
+    "y": 188,
     "z": 1000,
-    "width": 448,
-    "height": 490,
+    "width": 405,
+    "height": 464,
     "tabOrder": 1000
   },
   "visual": {
@@ -86,6 +86,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -123,7 +130,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -132,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#374151'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -194,7 +201,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers needed per group, by the smallest drop we want to detect'"
+                  "Value": "'Customers needed per group, by drop to detect'"
                 }
               }
             }

@@ -1,5 +1,8 @@
 table lapsed_by_cohort
 
+	measure 'All customers' = SUM(lapsed_by_cohort[customers])
+		formatString: #,0
+
 	measure 'Lapsed share' = DIVIDE(SUM(lapsed_by_cohort[lapsed_customers]), SUM(lapsed_by_cohort[customers]))
 		formatString: 0.0%
 

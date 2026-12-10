@@ -1,0 +1,40 @@
+table orders_by_day_hour
+
+	measure 'Share of orders' = DIVIDE(SUM(orders_by_day_hour[n_orders]), CALCULATE(SUM(orders_by_day_hour[n_orders]), ALL(orders_by_day_hour)))
+		formatString: 0.0%
+
+	measure 'Daytime share' = DIVIDE(CALCULATE(SUM(orders_by_day_hour[n_orders]), orders_by_day_hour[order_hour_of_day] >= 9, orders_by_day_hour[order_hour_of_day] <= 17), SUM(orders_by_day_hour[n_orders]))
+		formatString: 0%
+
+	measure 'Hour colour' = IF(SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) >= 9 && SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) <= 17, "#1F3A5F", "#D5DBE3")
+
+	column order_dow
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_dow
+
+	column order_hour_of_day
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_hour_of_day
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+	partition orders_by_day_hour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "orders_by_day_hour.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"order_dow", Int64.Type}, {"order_hour_of_day", Int64.Type}, {"n_orders", Int64.Type}, {"demand_index", type text}}, "en-US"),
+				    Kept = Table.SelectColumns(Types, {"order_dow", "order_hour_of_day", "n_orders"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

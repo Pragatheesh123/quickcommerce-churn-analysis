@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "quickcommerce_churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "364bfbf8-5df1-40fc-8d5a-b0c67bdb5ed1"
+  }
+}

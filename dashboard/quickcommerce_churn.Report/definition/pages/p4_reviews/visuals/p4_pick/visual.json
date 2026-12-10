@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_pick",
   "position": {
-    "x": 816,
-    "y": 214,
+    "x": 437,
+    "y": 188,
     "z": 1000,
-    "width": 448,
-    "height": 172,
+    "width": 405,
+    "height": 76,
     "tabOrder": 1000
   },
   "visual": {
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Zepto: pick the themes to compare'"
+                  "Value": "'Zepto: pick themes'"
                 }
               }
             }
@@ -63,7 +63,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -145,7 +145,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#374151'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -154,7 +154,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }

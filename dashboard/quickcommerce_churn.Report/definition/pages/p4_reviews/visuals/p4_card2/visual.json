@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_card2",
   "position": {
-    "x": 970,
-    "y": 88,
+    "x": 648,
+    "y": 82,
     "z": 1000,
-    "width": 293,
-    "height": 110,
+    "width": 300,
+    "height": 96,
     "tabOrder": 1000
   },
   "visual": {

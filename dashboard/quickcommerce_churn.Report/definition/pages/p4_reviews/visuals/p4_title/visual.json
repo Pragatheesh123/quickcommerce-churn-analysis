@@ -6,7 +6,7 @@
     "y": 0,
     "z": 2000,
     "width": 1280,
-    "height": 72,
+    "height": 70,
     "tabOrder": 0
   },
   "visual": {
@@ -21,10 +21,9 @@
                   {
                     "value": "STEP 4 OF 4  \u00b7  WHY DO INDIAN USERS COMPLAIN?",
                     "textStyle": {
-                      "fontSize": "10pt",
+                      "fontSize": "9pt",
                       "fontWeight": "bold",
-                      "color": "#A9C4E2",
-                      "fontFamily": "Segoe UI Semibold"
+                      "color": "#A9C4E2"
                     }
                   }
                 ]
@@ -32,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Refunds and support are the top complaint on Zepto, Blinkit and Instamart",
+                    "value": "Refunds and support are the top complaint on every app",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#FFFFFF",
@@ -84,7 +83,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },
