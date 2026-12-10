@@ -21,7 +21,7 @@
 
 Stored in `data/raw/labels/` (git-ignored, because the files contain review text):
 - `theme_labels.csv`: 200 complaint reviews (per app 50 one-star + 16-17 two-star), drawn in a fixed order by `hash(review_id)` after the tagger rules were frozen. Themes drafted by Claude by reading each review. `order_cancelled` = 1 where the complaint is about the app cancelling the order (first noted as `cancel_note`, made the 10th theme on 10 Dec 2026; the 3 reviews whose only complaint was the cancellation moved from `no_reason` to 0)
-- `instamart_filter_check.csv`: 100 reviews the Instamart filter kept; `is_instamart` = 0 where the review is mainly about food delivery. Drafted by Claude
+- `instamart_filter_check.csv`: 100 reviews the Instamart filter kept; `is_instamart` = 0 where the review is mainly about food delivery. Drafted by Claude; all 100 checked by hand by Pragatheesh on 10 Dec 2026 (no changes): 87 are about Instamart.
 - **To do (Pragatheesh):** check at least 100 rows in each file, fix any wrong labels, and write `yes` in `checked_by_human` for each row checked. Notebook 06 then switches to the human-checked accuracy automatically
 - Known overlap risk: the 200 reviews read to design the themes could not be re-drawn (DuckDB's random order is not repeatable), so about 2-3 Instamart reviews may appear in both sets
 
