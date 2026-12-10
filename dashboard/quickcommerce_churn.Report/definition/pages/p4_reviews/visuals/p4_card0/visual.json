@@ -23,11 +23,11 @@
                       "Entity": "theme_share_by_app"
                     }
                   },
-                  "Property": "Instamart support"
+                  "Property": "Zepto support"
                 }
               },
-              "queryRef": "theme_share_by_app.Instamart support",
-              "nativeQueryRef": "Instamart support"
+              "queryRef": "theme_share_by_app.Zepto support",
+              "nativeQueryRef": "Zepto support"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Instamart: refund & support'"
+                  "Value": "'Zepto: refund & support'"
                 }
               }
             }

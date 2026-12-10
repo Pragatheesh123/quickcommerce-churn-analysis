@@ -21,9 +21,9 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 | Page | Headline | Big numbers | Charts |
 | --- | --- | --- | --- |
 | 1. Who is leaving? | Most customers who go quiet had 10 or fewer orders | 206,209 customers; 30.6% went quiet; 51% have 10 or fewer orders; 71% of those who went quiet do | Went quiet by orders placed; by usual days between orders; share still ordering by order number |
-| 2. Can we spot them early? | One long gap in the first 3 orders is the warning sign | 49.6% riskiest 10%; 30.6% average; 12.5% safest 10%; AUC 0.656 | Went quiet by risk group; by 30+ day gaps in the first 3 orders; top 5 SHAP risk signals |
+| 2. Can we spot them early? | One long gap in the first 3 orders is the warning sign | 4.0x (riskiest 10% vs safest 10%); 49.6% riskiest 10%; 12.5% safest 10%; AUC 0.656 | Went quiet by risk group; by 30+ day gaps in the first 3 orders; top 5 SHAP risk signals |
 | 3. How do we test a fix? | Test a day-20 reminder before rolling it out | 58% lapse after day 20 with no order; 9,615 per group; 19,230 in total; 72% of orders 09:00-18:00 | Customers needed per group for a 1, 2 or 3 point drop; share of orders by hour (when to send); top 5 bundle pairs (what to offer). Hours and bundles are US 2017 data |
-| 4. Why do Indian users complain? | Refunds and support are the top complaint on every app | Refund and support share, Sep-Nov 2026: Instamart 59%, Zepto 47%, Blinkit 23%; Blinkit 36% no reason given | Top 5 themes by app (same 3 months for every app); Zepto themes by month, with a theme picker; complaints analysed per app (sample size) |
+| 4. Why do Indian users complain? | Refunds and support are the top complaint on every app | Refund and support share, Sep-Nov 2026: Zepto 47%, Blinkit 23%, Instamart 59% (card says it rests on only 334 complaints); Blinkit 36% no reason given | Top 5 themes by app (same 3 months for every app); Zepto themes by month, with a theme picker; complaints analysed per app (sample size) |
 
 "Lapsed" (shown as "went quiet") means the latest order came after a 30+ day gap. It is a churn proxy: the data cannot show who left for good.
 
@@ -43,6 +43,7 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 | Customers / Lapsed with 10 or fewer orders | cohorts 4-5 and 6-10 ÷ all customers (or all lapsed customers) | Page 1 cards |
 | Lapsed % | `DIVIDE(SUM(risk_deciles[lapsed_customers]), SUM(risk_deciles[customers]))` | Page 2 chart |
 | Riskiest / Safest 10% lapse rate | `CALCULATE([Lapsed %], risk_deciles[decile] = 10)` (or 1) | Page 2 cards |
+| Riskiest vs safest | `DIVIDE([Riskiest 10% lapse rate], [Safest 10% lapse rate])` | Page 2 card (4.0x) |
 | LightGBM AUC | `CALCULATE(MAX(model_metrics[roc_auc]), model_metrics[model] = "LightGBM")` | Page 2 card |
 | Lapse after day 20, Customers per group, Customers in total | from the A/B sample size table (2-point drop) | Page 3 cards |
 | Daytime share | orders 09:00-18:00 ÷ all orders | Page 3 card |
@@ -55,7 +56,7 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 
 - **Numbers match the notebooks.** A DAX query on the refreshed model returned every big number:
   - page 1: 30.6% lapsed, 50.7% of customers with 10 or fewer orders, 71.2% of lapsed
-  - page 2: 49.6% in the riskiest 10%, 12.5% in the safest 10%, AUC 0.656
+  - page 2: 49.6% in the riskiest 10%, 12.5% in the safest 10% (3.98x, shown as 4.0x), AUC 0.656
   - page 3: 58.1% lapse after day 20, 9,615 per group, 19,230 in total
   - page 4: refund and support 59.0% / 46.5% / 23.3%; complaints analysed 20,832 / 6,646 / 334
 - **Row counts:** the early-gap groups add up to 206,209 customers. There are 15 theme rows (5 themes × 3 apps) and 48 Zepto rows (4 themes × 12 months).

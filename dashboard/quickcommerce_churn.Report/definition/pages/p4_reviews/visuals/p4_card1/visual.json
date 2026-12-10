@@ -23,11 +23,11 @@
                       "Entity": "theme_share_by_app"
                     }
                   },
-                  "Property": "Zepto support"
+                  "Property": "Blinkit support"
                 }
               },
-              "queryRef": "theme_share_by_app.Zepto support",
-              "nativeQueryRef": "Zepto support"
+              "queryRef": "theme_share_by_app.Blinkit support",
+              "nativeQueryRef": "Blinkit support"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Zepto: refund & support'"
+                  "Value": "'Blinkit: refund & support'"
                 }
               }
             }

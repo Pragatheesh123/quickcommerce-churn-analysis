@@ -23,11 +23,11 @@
                       "Entity": "theme_share_by_app"
                     }
                   },
-                  "Property": "Blinkit support"
+                  "Property": "Instamart support"
                 }
               },
-              "queryRef": "theme_share_by_app.Blinkit support",
-              "nativeQueryRef": "Blinkit support"
+              "queryRef": "theme_share_by_app.Instamart support",
+              "nativeQueryRef": "Instamart support"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Blinkit: refund & support'"
+                  "Value": "'Instamart (334 complaints only)'"
                 }
               }
             }

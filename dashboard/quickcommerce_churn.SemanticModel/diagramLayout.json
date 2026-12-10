@@ -189,6 +189,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 98
+          },
+          "nodeIndex": "apps",
+          "nodeLineageTag": "2ce69d0c-b984-4fa3-a962-d7ce7e11f73c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

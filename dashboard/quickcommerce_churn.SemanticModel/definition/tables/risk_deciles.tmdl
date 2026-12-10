@@ -9,6 +9,9 @@ table risk_deciles
 	measure 'Safest 10% lapse rate' = CALCULATE([Lapsed %], risk_deciles[decile] = 1)
 		formatString: 0.0%
 
+	measure 'Riskiest vs safest' = DIVIDE([Riskiest 10% lapse rate], [Safest 10% lapse rate])
+		formatString: 0.0"x"
+
 	measure 'Decile colour' = IF(SELECTEDVALUE(risk_deciles[decile]) = 10, "#1F3A5F", "#D5DBE3")
 
 	column decile
