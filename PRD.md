@@ -310,7 +310,7 @@ quickcommerce-churn/
 - [ ] A/B test labelled "designed, not run".
 - [ ] Dashboard: 4 pages, readable in 10 seconds per page.
 - [ ] Review data holds no personal fields; collection notes record terms checked, dates, settings and row counts.
-- [x] Review theme tagger accuracy reported on the hand-labelled sample (105 checked by hand, 10 Dec 2026).
+- [x] Review theme tagger accuracy reported on the hand-labelled sample (all 200 checked by hand, 10 Dec 2026).
 - [ ] Review bias and one-day snapshot limits stated in the README.
 - [ ] Memo fits one page.
 - [ ] AI work log has an entry for every session, including at least the AI errors caught.

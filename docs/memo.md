@@ -37,4 +37,4 @@ An A/B test (designed, not run). The treatment is a "your usual items" reminder 
 - The order data is US data from 2017, so use the method rather than the exact numbers for an Indian app.
 - Reviews over-represent unhappy users. The shares describe complaints, not all users.
 - The day-20 reminder, the 09:00-18:00 timing and the bundles are ideas to test, not results: they were never tried together.
-- Review themes come from keyword rules: precision 0.62, recall 0.71 on 105 hand-checked reviews. They over-count "no reason given", so compare apps more than exact levels.
+- Review themes come from keyword rules: precision 0.64, recall 0.73 on 200 hand-checked reviews. They over-count "no reason given", so compare apps more than exact levels.

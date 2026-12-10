@@ -139,7 +139,7 @@ Features use **only each customer's first 3 orders** (`mart_early_features`). Ev
   - Instamart: high on every theme.
 - **Zepto over 12 months:** late-delivery complaints fell from 23-24% (Mar-May 2026) to 14-15% from July, while price and fee complaints rose from about 9% to 15.5% by November.
 - **Order cancelled** (10th theme, added after the labelled sample and NMF both found it): 6.6% of Zepto, 3.9% of Blinkit and 12.2% of Instamart complaints. The keyword "cancel" also catches users who could not cancel, so this is an upper bound.
-- **Tagger accuracy:** checked by hand on 105 of the 200 labelled reviews (I corrected 4 of the AI-drafted labels). Overall precision 0.62, recall 0.71. Best on refund and support (precision 0.73, recall 0.81), late delivery and prices (0.79 / 0.69). It over-counts "no reason given" (30% tagged vs 12% labelled) and the delivery partner (14% vs 8%), and under-counts poor quality (14% vs 19%). So compare apps and months more than exact levels.
+- **Tagger accuracy:** all 200 labelled reviews checked by hand (I corrected 4 of the AI-drafted labels). Overall precision 0.64, recall 0.73. Best on refund and support (precision 0.75, recall 0.81), late delivery (0.69 / 0.77) and prices (0.69 / 0.78). It over-counts "no reason given" (27% tagged vs 12.5% labelled) and the delivery partner (15.5% vs 8.5%), and under-counts poor quality (15% vs 23%). So compare apps and months more than exact levels.
 
 ![Complaint themes by app](docs/charts/06_theme_share_by_app.png)
 

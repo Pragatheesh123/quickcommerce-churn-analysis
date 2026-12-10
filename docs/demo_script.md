@@ -18,7 +18,7 @@ Record the screen with the dashboard open and speak over it. The times are rough
 "58% of customers who reach day 20 without an order go on to lapse, so day 20 is the moment to act. I designed, but did not run, an A/B test: a 'your usual items' reminder against no reminder, with the lapse rate as the metric and complaints as the guardrail. To detect a 2-point drop it needs 9,615 customers per group; a 1-point drop would need four times as many. The hours chart says when to send it, and the bundles what to put in it, but those are US 2017 data, so they are a starting point for India, not an answer."
 
 **2:20-2:45 · Page 4: India reviews**
-"In the Indian reviews, support and refunds are the top complaint on every app, from 23% on Blinkit to 59% on Instamart, compared over the same three months. Zepto's late-delivery complaints fell after May, while complaints about fees rose. These are keyword tags. I checked 105 by hand: they're right about 6 times in 10 overall, and better on refunds and late delivery, so I compare apps rather than exact levels."
+"In the Indian reviews, support and refunds are the top complaint on every app, from 23% on Blinkit to 59% on Instamart, compared over the same three months. Zepto's late-delivery complaints fell after May, while complaints about fees rose. These are keyword tags. I checked 200 by hand: they're right about 6 times in 10 overall, and better on refunds and late delivery, so I compare apps rather than exact levels."
 
 **2:45-3:00 · Close**
 "So: watch the gap from day 20, focus on the first 10 orders, and fix refunds before paying to win people back. The code, memo and an AI work log of the mistakes I caught are on GitHub."
