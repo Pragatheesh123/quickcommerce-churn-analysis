@@ -3,10 +3,10 @@
   "name": "p4_zepto",
   "position": {
     "x": 437,
-    "y": 272,
+    "y": 286,
     "z": 1000,
     "width": 405,
-    "height": 380,
+    "height": 366,
     "tabOrder": 1000
   },
   "visual": {
@@ -126,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F3A5F'"
+                      "Value": "'#2563EB'"
                     }
                   }
                 }
@@ -167,7 +167,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C9A227'"
+                      "Value": "'#0F9D8A'"
                     }
                   }
                 }
@@ -208,7 +208,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7A9CC6'"
+                      "Value": "'#C2185B'"
                     }
                   }
                 }
@@ -249,7 +249,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A05C7B'"
+                      "Value": "'#8D6E00'"
                     }
                   }
                 }

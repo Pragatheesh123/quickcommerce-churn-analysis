@@ -16,6 +16,7 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 - **4 big numbers:** the proof behind the headline.
 - **3 charts:** the bars the story is about are navy, the rest light grey, so the eye goes to the point.
 - **"What to do" strip:** the action in one line, and the limits in small print.
+- **Slicers:** page 3 has a Day picker (the hours chart and the 09:00-18:00 card follow it). Page 4 has an App picker and a Zepto theme picker. On page 4, clicking an app in one chart also filters the other app chart. Hovering any bar or point shows its exact value.
 
 | Page | Headline | Big numbers | Charts |
 | --- | --- | --- | --- |
@@ -27,13 +28,13 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 "Lapsed" (shown as "went quiet") means the latest order came after a 30+ day gap. It is a churn proxy: the data cannot show who left for good.
 
 **Data (`quickcommerce_churn.SemanticModel`)**
-- 14 tables, one per CSV (two CSVs are loaded twice with different filters). Each notebook writes its CSVs in its last code cell. All of them are summaries, with no review text.
+- 15 tables: one per CSV (two CSVs are loaded twice with different filters), plus `apps` (one row per app). Each notebook writes its CSVs in its last code cell. All of them are summaries, with no review text.
 - Each table is loaded with the same 4 Power Query steps: read the CSV, use the first row as headers, set the column types, keep the columns used. A few tables have one more step:
   - `theme_share_by_app` keeps the 5 biggest themes; `risk_drivers` and `bundles` keep the top 5; `retention` keeps orders 1-40.
   - `complaints_by_month` keeps one theme and Sep-Nov 2026, so each complaint is counted once.
   - `zepto_theme_by_month` keeps Zepto, the one app with 12 full months.
   - `lapsed_by_cohort` and `lapsed_by_usual_gap` get an order column, `lapsed_by_early_gaps` gets a None/One/Two label and `ab_sample_size` a "2 points" label, so the bars sort in a sensible order instead of A-Z.
-- No relationships. Each visual uses one table. The page 4 slicer filters the Zepto line chart, which uses the same table.
+- 2 relationships: `apps` filters `theme_share_by_app` and `complaints_by_month`, so the App slicer and clicks work across both page 4 app charts. The 4 page 4 cards are set to ignore them (they always show fixed apps). Everything else: one table per visual.
 - DAX measures:
 
 | Measure | DAX | Used for |
@@ -48,7 +49,7 @@ The dashboard tells one story in 4 steps, one per page. Every page has the same 
 | Instamart / Zepto / Blinkit support, Blinkit no reason | theme share for one app | Page 4 cards |
 | Cohort, Gap, Decile, Early gap, Driver, Drop, Hour colour | `IF(<bar the story is about>, "#1F3A5F", "#D5DBE3")` | Bar colours: navy = highlighted, grey = the rest |
 
-**Look:** one theme file (`StaticResources/RegisteredResources/quickcommerce_theme.json`) sets the style. It has a light grey page and white cards with a thin border. Headings and big numbers use Segoe UI Semibold, in navy. Three colours only: navy for the point, steel blue and gold as the other two apps on page 4 (Zepto navy, Blinkit steel blue, Instamart gold), checked with a colour-blindness validator.
+**Look:** one theme file (`StaticResources/RegisteredResources/quickcommerce_theme.json`) sets the style. It has a light grey page and white cards with a thin border. Headings and big numbers use Segoe UI Semibold, in navy. Navy for the point, grey for the rest. On page 4 each app has its brand colour: Blinkit yellow `#F7C948`, Instamart (Swiggy) orange `#FF5200`, Zepto purple `#950EDB`. The colour-blindness validator passes them apart; Blinkit yellow is light, so every bar keeps its number label. The Zepto theme lines use blue / teal (validated).
 
 ## Checks done
 

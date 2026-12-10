@@ -1,6 +1,6 @@
 table orders_by_day_hour
 
-	measure 'Share of orders' = DIVIDE(SUM(orders_by_day_hour[n_orders]), CALCULATE(SUM(orders_by_day_hour[n_orders]), ALL(orders_by_day_hour)))
+	measure 'Share of orders' = DIVIDE(SUM(orders_by_day_hour[n_orders]), CALCULATE(SUM(orders_by_day_hour[n_orders]), ALL(orders_by_day_hour[order_hour_of_day])))
 		formatString: 0.0%
 
 	measure 'Daytime share' = DIVIDE(CALCULATE(SUM(orders_by_day_hour[n_orders]), orders_by_day_hour[order_hour_of_day] >= 9, orders_by_day_hour[order_hour_of_day] <= 17), SUM(orders_by_day_hour[n_orders]))

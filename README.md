@@ -157,5 +157,5 @@ See [docs/ai_work_log.md](docs/ai_work_log.md).
 **Summary:**
 - **Who wrote the code:** Claude Code drafted all 26 code files (2 scripts, 11 dbt models, 6 dbt tests, 6 notebooks, 1 pytest file) and the Power BI project. I reviewed and directed every step.
 - **Time:** actual time [TBD], against an estimate without AI of [TBD].
-- **Mistakes caught:** 56 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
+- **Mistakes caught:** 59 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
 - **Mistakes that got published:** two reached GitHub before they were caught. An edit script emptied the README (restored in the next commit). And the docs said "49 data tests" when dbt's 49 passes included the models (there were 39 tests; now 47).

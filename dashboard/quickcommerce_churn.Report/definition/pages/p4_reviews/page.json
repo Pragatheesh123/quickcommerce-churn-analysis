@@ -4,5 +4,67 @@
   "displayName": "4. Why do Indian users complain?",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "p4_app",
+      "target": "p4_card0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_app",
+      "target": "p4_card1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_app",
+      "target": "p4_card2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_app",
+      "target": "p4_card3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_by_app",
+      "target": "p4_card0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_by_app",
+      "target": "p4_card1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_by_app",
+      "target": "p4_card2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_by_app",
+      "target": "p4_card3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_volume",
+      "target": "p4_card0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_volume",
+      "target": "p4_card1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_volume",
+      "target": "p4_card2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4_volume",
+      "target": "p4_card3",
+      "type": "NoFilter"
+    }
+  ]
 }

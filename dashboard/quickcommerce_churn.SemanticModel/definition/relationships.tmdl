@@ -1,0 +1,8 @@
+relationship apps_to_theme_share_by_app
+	fromColumn: theme_share_by_app.app_label
+	toColumn: apps.app_label
+
+relationship apps_to_complaints_by_month
+	fromColumn: complaints_by_month.app_label
+	toColumn: apps.app_label
+
