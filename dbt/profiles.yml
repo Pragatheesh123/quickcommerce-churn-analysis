@@ -1,0 +1,7 @@
+quickcommerce:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/qc.duckdb
+      threads: 4

@@ -1,0 +1,15 @@
+name: quickcommerce
+version: "1.0"
+profile: quickcommerce
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  quickcommerce:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

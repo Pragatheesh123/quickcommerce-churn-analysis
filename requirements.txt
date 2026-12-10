@@ -1,0 +1,15 @@
+duckdb
+dbt-core
+dbt-duckdb
+pandas
+pyarrow
+scikit-learn
+lightgbm
+shap
+mlxtend
+statsmodels
+matplotlib
+plotly
+jupyter
+pytest
+google-play-scraper
