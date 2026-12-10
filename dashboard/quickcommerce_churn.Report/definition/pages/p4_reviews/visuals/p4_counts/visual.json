@@ -3,10 +3,10 @@
   "name": "p4_counts",
   "position": {
     "x": 660,
-    "y": 420,
+    "y": 432,
     "z": 1000,
     "width": 600,
-    "height": 150,
+    "height": 175,
     "tabOrder": 1000
   },
   "visual": {

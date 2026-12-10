@@ -3,7 +3,7 @@
   "name": "p1_card_lapsed",
   "position": {
     "x": 340,
-    "y": 70,
+    "y": 82,
     "z": 1000,
     "width": 300,
     "height": 110,
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lapsed customers (latest gap 30+ days)'"
+                  "Value": "'Lapsed customers'"
                 }
               }
             }

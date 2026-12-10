@@ -1,6 +1,6 @@
 table orders_by_day_hour
 
-	measure 'Heat colour' = VAR v = SUM(orders_by_day_hour[demand_index]) RETURN SWITCH(TRUE(), v >= 2, "#257de0", v >= 1.5, "#5a9ce7", v >= 1, "#8fbbef", v >= 0.5, "#c3daf6", "#eef5fd")
+	measure 'Heat colour' = VAR v = SUM(orders_by_day_hour[demand_index]) RETURN SWITCH(TRUE(), v >= 2, "#6366F1", v >= 1.5, "#818CF8", v >= 1, "#A5B4FC", v >= 0.5, "#C7D2FE", "#EEF2FF")
 
 	column order_dow
 		dataType: int64

@@ -25,9 +25,17 @@
 | Lapsed customers | `CALCULATE(SUM(segments[customers]), segments[segment] = "Lapsed")` | Page 1 card |
 | Lapsed share | `DIVIDE([Lapsed customers], [All customers])` | Page 1 card |
 | Lapsed % | `DIVIDE(SUM(risk_deciles[lapsed_customers]), SUM(risk_deciles[customers]))` | Page 2 decile chart |
-| Heat colour | `SWITCH` on the demand index: 5 shades of blue, darker = busier | Page 3 heatmap cell colours |
+| Heat colour | `SWITCH` on the demand index: 5 shades of indigo, darker = busier | Page 3 heatmap cell colours |
 
 **Report (`quickcommerce_churn.Report`)**: 4 pages. Each page title states the finding, so a manager gets it in 10 seconds.
+
+**Look:** one theme file (`StaticResources/RegisteredResources/quickcommerce_theme.json`) sets the whole style:
+- an indigo, teal and amber palette
+- a light grey page, with each visual on a white card with rounded corners and a soft shadow
+- big indigo numbers on the cards
+- no hover buttons on the visuals
+
+Each page starts with a dark header bar: the finding in white, and the data source underneath. On the reviews page each app has its own colour: Zepto purple, Blinkit green, Instamart orange.
 
 | Page | Title | Visuals |
 | --- | --- | --- |

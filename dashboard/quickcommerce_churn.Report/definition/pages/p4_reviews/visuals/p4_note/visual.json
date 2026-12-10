@@ -3,10 +3,10 @@
   "name": "p4_note",
   "position": {
     "x": 660,
-    "y": 590,
+    "y": 617,
     "z": 2000,
     "width": 600,
-    "height": 110,
+    "height": 95,
     "tabOrder": 0
   },
   "visual": {
