@@ -99,7 +99,21 @@ Features use only orders before each customer's latest order. 60/20/20 split by 
 
 ![Lapsed by risk decile](docs/charts/03_lapsed_by_risk_decile.png)
 
-Q4-Q7: [TBD]
+### Q4: What to stock, and when? ([notebook](notebooks/04_demand_heatmap.ipynb))
+
+- 71.6% of orders arrive between 09:00 and 17:59. Days 0 and 1 carry about a third more orders than other days (17.5% and 17.2% vs 12.5-13.7%). Instacart does not say which weekday is day 0.
+- All top 10 departments follow the same clock: peak hours 09:00-17:00, with 70.5-73.1% of their items in that window. Plan staff and restocking by total volume, not by department.
+- This is US data from 2017. Use the method for an Indian dark store, not these hours.
+
+![Orders by day and hour](docs/charts/04_orders_heatmap.png)
+
+### Q5: What could win customers back? ([notebook](notebooks/05_bundles_ab_design.ipynb))
+
+**Bundles:** pairs counted over all 3.2M prior orders in SQL. A pair must appear in 0.05% of orders and be bought by 0.5% of customers; same-aisle pairs (flavours of one product) are removed. The top pairs are recipe ingredients: 9 of the top 20 are salsa/taco ingredients (cilantro, jalapeño, limes, onions). Others: beans with corn or tomatoes, ginger with mint or coconut milk, hummus with pita chips. Bundle ideas: salsa kit, taco night, hummus + pita, curry base.
+
+**A/B test, designed, not run:** a "your usual items" reminder at day 20 with no order. Baseline: 58.1% of customers who reach day 20 go on to lapse. Sample size per arm (alpha 0.05, power 0.8): 38,347 / 9,615 / 4,285 to detect a 1 / 2 / 3 point drop. Recommended: plan for 2 points, 19,230 customers in total.
+
+Q6-Q7: [TBD]
 
 ## How I used AI
 

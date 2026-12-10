@@ -5,7 +5,6 @@ pandas
 pyarrow
 scikit-learn
 lightgbm
-mlxtend
 statsmodels
 matplotlib
 plotly
