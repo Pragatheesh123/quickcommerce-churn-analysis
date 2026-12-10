@@ -126,6 +126,17 @@
                   "Value": "11D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#374151'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -176,7 +187,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share lapsed, by usual days between orders'"
+                  "Value": "'Share who went quiet, by usual days between orders'"
                 }
               }
             }

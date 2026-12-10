@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "segments"
+                      "Entity": "lapsed_by_cohort"
                     }
                   },
-                  "Property": "All customers"
+                  "Property": "Lapsed share"
                 }
               },
-              "queryRef": "segments.All customers",
-              "nativeQueryRef": "All customers"
+              "queryRef": "lapsed_by_cohort.Lapsed share",
+              "nativeQueryRef": "Lapsed share"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers analysed'"
+                  "Value": "'Went quiet for 30+ days'"
                 }
               }
             }

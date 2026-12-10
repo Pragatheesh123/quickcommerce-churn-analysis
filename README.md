@@ -42,6 +42,8 @@ Zepto covers the full 12 months. Swiggy misses most of December 2025. Blinkit ge
 
 A customer is **lapsed** if their latest order came after a gap of 30+ days (the data's cap). This flags 63,186 of 206,209 customers (30.6%).
 
+**Lapse is a churn proxy, not churn.** These customers did order again, after a long gap. The data has no dates and no "last seen", so nobody can be shown to have left for good. Read "lapsed" as "went quiet for 30+ days".
+
 ### Limits
 
 - No prices in Instacart, so impact is in orders and items, not money.
@@ -80,7 +82,7 @@ pytest
 ### Q1: Who is lapsing, and when? ([notebook](notebooks/01_retention_lapse.ipynb))
 
 - About 23% of orders 2-4 come after a 30+ day gap, falling to 12.8% at order 10 and 4.9% at order 20 (11.5% across all repeat orders).
-- 47.1% of customers with 4-5 orders are lapsed, against 2.4% of those with 41-100. Customers with 4-10 orders are 71.2% of all lapsed customers.
+- 47.1% of customers with 4-5 orders are lapsed, against 2.4% of those with 41-100. Customers with 4-10 orders are 50.7% of all customers but 71.2% of lapsed customers.
 - 53.7% of customers reach order 10, 26.2% reach order 20.
 - Caution: part of the drop is selection. Customers who reach high order numbers were frequent buyers to begin with.
 
@@ -96,18 +98,19 @@ pytest
 
 ![Lapsed customers by usual gap](docs/charts/02_lapsed_by_usual_gap.png)
 
-### Q3: Who is at risk now? ([notebook](notebooks/03_lapse_model.ipynb))
+### Q3: Can we spot who will lapse from their first orders? ([notebook](notebooks/03_lapse_model.ipynb))
 
-Features use only orders before each customer's latest order. 60/20/20 split by customer. Metrics are on the 41,242 held-out test customers.
+Features use **only each customer's first 3 orders** (`mart_early_features`). Every customer has at least 4 orders, so the order being predicted always comes later. 60/20/20 split by customer. Metrics are on the 41,242 held-out test customers.
 
 | Model | ROC-AUC | PR-AUC | Precision, top 10% | Recall, top 10% |
 | --- | --- | --- | --- | --- |
-| Logistic regression (baseline) | 0.754 | 0.533 | 0.605 | 0.197 |
-| LightGBM | 0.765 | 0.546 | 0.613 | 0.200 |
+| Logistic regression (baseline) | 0.654 | 0.433 | 0.496 | 0.162 |
+| LightGBM | 0.656 | 0.436 | 0.496 | 0.162 |
 
-- 61% of the riskiest 10% lapsed, twice the 31% average. In the safest 10% it was 1%.
-- LightGBM beats the baseline only slightly. Most of the signal is simple: few orders and long recent gaps.
-- Top SHAP drivers: number of earlier orders, then average gap over the last 3 orders. Three customers are explained in plain English in the notebook.
+- 49.6% of the riskiest 10% lapsed, against 12.5% of the safest 10% and 30.6% on average.
+- The signal is one simple thing, an early long gap. With no 30+ day gap in the first 3 orders, 23.5% of customers lapse; with one, 40.6%; with two, 50.0%. SHAP agrees: the top 3 drivers are the early gaps.
+- LightGBM adds nothing over logistic regression, so the plain model is the one to use.
+- Why not the whole history: an earlier version used all orders before the last one and scored AUC 0.765 (commit 8dd5521). But its top drivers were the most recent gaps, so it mostly learned "long gaps predict a long gap", close to the target itself. The first-3-orders model is weaker but answers the useful question, early enough to act. (First 5 orders would include the predicted order for the 21% of customers with only 4-5 orders.)
 
 ![Lapsed by risk decile](docs/charts/03_lapsed_by_risk_decile.png)
 
@@ -129,10 +132,10 @@ Features use only orders before each customer's latest order. 60/20/20 split by 
 
 59,677 complaint reviews (1-2 stars) from Zepto, Blinkit and Instamart, tagged with 10 themes by keyword rules. These are shares *among complaints*, not how many users are unhappy.
 
-- **Support and refunds lead everywhere:** 45.3% of Zepto, 56.9% of Instamart and 23.6% of Blinkit complaints.
-- **Then it depends on the app:**
-  - Zepto: poor quality (22.6%) and late delivery (18.5%).
-  - Blinkit: prices and fees (17.9%).
+- **Support and refunds lead everywhere.** Compared over the same 3 months (Sep-Nov 2026, because Blinkit's reviews only start on 18 Aug): 59.0% of Instamart, 46.5% of Zepto and 23.3% of Blinkit complaints. Instamart has only 334 complaints in those months, so its numbers are indicative.
+- **Then it depends on the app** (Sep-Nov 2026):
+  - Zepto: poor quality (22.5%), then app/payment problems (15.4%) and late delivery (14.3%).
+  - Blinkit: prices and fees (17.9%), and 36.4% of complaints give no reason.
   - Instamart: high on every theme.
 - **Zepto over 12 months:** late-delivery complaints fell from 23-24% (Mar-May 2026) to 14-15% from July, while price and fee complaints rose from about 9% to 15.5% by November.
 - **Order cancelled** (10th theme, added after the labelled sample and NMF both found it): 6.6% of Zepto, 3.9% of Blinkit and 12.2% of Instamart complaints. The keyword "cancel" also catches users who could not cancel, so this is an upper bound.
@@ -152,7 +155,7 @@ Features use only orders before each customer's latest order. 60/20/20 split by 
 See [docs/ai_work_log.md](docs/ai_work_log.md).
 
 **Summary:**
-- **Who wrote the code:** Claude Code drafted all 24 code files (2 scripts, 10 dbt models, 5 dbt tests, 6 notebooks, 1 pytest file) and the Power BI project. I reviewed and directed every step.
+- **Who wrote the code:** Claude Code drafted all 26 code files (2 scripts, 11 dbt models, 6 dbt tests, 6 notebooks, 1 pytest file) and the Power BI project. I reviewed and directed every step.
 - **Time:** actual time [TBD], against an estimate without AI of [TBD].
-- **Mistakes caught:** 40 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
-- **Mistake that got published:** one reached GitHub before it was caught. An edit script emptied the README. It was restored in the next commit.
+- **Mistakes caught:** 49 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
+- **Mistakes that got published:** two reached GitHub before they were caught. An edit script emptied the README (restored in the next commit). And the docs said "49 data tests" when dbt's 49 passes included the models (there were 39 tests; now 47).

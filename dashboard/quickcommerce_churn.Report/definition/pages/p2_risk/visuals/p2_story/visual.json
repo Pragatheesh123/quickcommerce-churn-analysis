@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#4F46E5"
+                      "color": "#1F3A5F"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Can we tell who will lapse before it happens?",
+                    "value": "Can we tell, from a customer's first 3 orders, who will go quiet later?",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
+                      "fontSize": "12pt",
+                      "color": "#374151"
                     }
                   }
                 ]
@@ -44,7 +44,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#4F46E5"
+                      "color": "#1F3A5F"
                     }
                   }
                 ]
@@ -64,31 +64,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u2022 A LightGBM model ranks customers by risk. Tested on 41,242 customers it never saw: AUC 0.765 (simple baseline 0.754).",
+                    "value": "\u2022 A model on the first 3 orders ranks customers by risk. Its riskiest 10% went quiet at 50%, its safest 10% at 12.5%.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "6pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "\u2022 Of the 10% it ranks riskiest, 61% lapsed. Of the safest 10%, 1%.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
+                      "fontSize": "12pt",
+                      "color": "#374151"
                     }
                   }
                 ]
@@ -98,7 +77,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -106,10 +85,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u2022 Its top reasons: few earlier orders, and longer gaps across the last 3 orders.",
+                    "value": "\u2022 The warning is simple: one 30+ day gap early on takes the rate from 24% to 41%, two gaps to 50%. SHAP agrees.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
+                      "fontSize": "12pt",
+                      "color": "#374151"
                     }
                   }
                 ]
@@ -119,7 +98,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -131,7 +110,7 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#EA580C"
+                      "color": "#B45309"
                     }
                   }
                 ]
@@ -139,11 +118,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Score customers every day and send win-back offers to the riskiest 10% first: 6 in 10 of them would lapse otherwise.",
+                    "value": "Flag any new customer whose 2nd or 3rd order comes 30+ days late, and act before order 4.",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#1F2937"
+                      "color": "#111827"
                     }
                   }
                 ]
@@ -153,7 +132,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -161,7 +140,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "AUC: 0.5 = a coin flip, 1.0 = perfect ranking. Reasons come from SHAP values (longer bar = more influence on the score).",
+                    "value": "AUC 0.656 (0.5 = coin flip, 1.0 = perfect). A full-history model scored 0.765 but mostly learned \"long gaps predict a long gap\". Logistic regression does as well as LightGBM.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#6B7280"
@@ -221,7 +200,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E5E7EB'"
+                      "Value": "'#E2E6EC'"
                     }
                   }
                 }
@@ -230,7 +209,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             }

@@ -1,12 +1,15 @@
 table risk_deciles
 
 	measure 'Lapsed %' = DIVIDE(SUM(risk_deciles[lapsed_customers]), SUM(risk_deciles[customers]))
-		formatString: 0%
+		formatString: 0.0%
 
 	measure 'Riskiest 10% lapse rate' = CALCULATE([Lapsed %], risk_deciles[decile] = 10)
-		formatString: 0%
+		formatString: 0.0%
 
-	measure 'Decile colour' = IF(SELECTEDVALUE(risk_deciles[decile]) = 10, "#4F46E5", "#CBD5E1")
+	measure 'Safest 10% lapse rate' = CALCULATE([Lapsed %], risk_deciles[decile] = 1)
+		formatString: 0.0%
+
+	measure 'Decile colour' = IF(SELECTEDVALUE(risk_deciles[decile]) = 10, "#1F3A5F", "#D5DBE3")
 
 	column decile
 		dataType: int64

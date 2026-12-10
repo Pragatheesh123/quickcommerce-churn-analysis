@@ -126,6 +126,17 @@
                   "Value": "11D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#374151'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -176,7 +187,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share lapsed, by how many orders the customer placed'"
+                  "Value": "'Share who went quiet, by how many orders they placed'"
                 }
               }
             }

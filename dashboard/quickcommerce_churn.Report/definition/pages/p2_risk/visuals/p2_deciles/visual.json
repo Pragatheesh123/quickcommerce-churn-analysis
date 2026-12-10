@@ -127,6 +127,17 @@
                   "Value": "11D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#374151'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -177,7 +188,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Actual lapse rate by predicted risk group (10 = riskiest)'"
+                  "Value": "'Share who went quiet, by predicted risk group (10 = riskiest)'"
                 }
               }
             }

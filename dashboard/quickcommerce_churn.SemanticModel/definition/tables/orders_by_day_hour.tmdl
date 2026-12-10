@@ -6,7 +6,7 @@ table orders_by_day_hour
 	measure 'Daytime share' = DIVIDE(CALCULATE(SUM(orders_by_day_hour[n_orders]), orders_by_day_hour[order_hour_of_day] >= 9, orders_by_day_hour[order_hour_of_day] <= 17), SUM(orders_by_day_hour[n_orders]))
 		formatString: 0%
 
-	measure 'Hour colour' = IF(SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) >= 9 && SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) <= 17, "#4F46E5", "#CBD5E1")
+	measure 'Hour colour' = IF(SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) >= 9 && SELECTEDVALUE(orders_by_day_hour[order_hour_of_day]) <= 17, "#1F3A5F", "#D5DBE3")
 
 	column order_dow
 		dataType: int64

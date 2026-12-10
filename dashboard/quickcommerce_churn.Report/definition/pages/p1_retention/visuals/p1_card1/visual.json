@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "segments"
+                      "Entity": "lapsed_by_cohort"
                     }
                   },
-                  "Property": "Lapsed share"
+                  "Property": "Customers with 10 or fewer orders"
                 }
               },
-              "queryRef": "segments.Lapsed share",
-              "nativeQueryRef": "Lapsed share"
+              "queryRef": "lapsed_by_cohort.Customers with 10 or fewer orders",
+              "nativeQueryRef": "Customers with 10 or fewer orders"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Have lapsed (30+ day gap)'"
+                  "Value": "'Customers with 10 or fewer orders'"
                 }
               }
             }

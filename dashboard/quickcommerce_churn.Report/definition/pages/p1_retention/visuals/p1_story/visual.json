@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#4F46E5"
+                      "color": "#1F3A5F"
                     }
                   }
                 ]
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which customers stop ordering, and is there an early warning sign?",
+                    "value": "Which customers go quiet for 30+ days, and is there an early warning?",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
+                      "fontSize": "12pt",
+                      "color": "#374151"
                     }
                   }
                 ]
@@ -44,7 +44,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#4F46E5"
+                      "color": "#1F3A5F"
                     }
                   }
                 ]
@@ -64,31 +64,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u2022 47% of customers with only 4-5 orders have lapsed, against 2% of those with 41 or more.",
+                    "value": "\u2022 47% of customers with only 4-5 orders went quiet, against 2% of those with 41 or more.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "6pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "\u2022 71% of all lapsed customers had placed 10 orders or fewer.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
+                      "fontSize": "12pt",
+                      "color": "#374151"
                     }
                   }
                 ]
@@ -98,7 +77,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -106,10 +85,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u2022 Customers who usually wait 22-30 days between orders lapse 55% of the time. Weekly shoppers: 8%.",
+                    "value": "\u2022 Customers who usually wait 22-30 days between orders go quiet 55% of the time. Weekly shoppers: 8%.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2937"
+                      "fontSize": "12pt",
+                      "color": "#374151"
                     }
                   }
                 ]
@@ -119,7 +98,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -131,7 +110,7 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#EA580C"
+                      "color": "#B45309"
                     }
                   }
                 ]
@@ -141,9 +120,9 @@
                   {
                     "value": "Win the first 10 orders, and treat a growing gap between orders as the warning sign.",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#1F2937"
+                      "color": "#111827"
                     }
                   }
                 ]
@@ -153,7 +132,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "6pt"
+                      "fontSize": "8pt"
                     }
                   }
                 ]
@@ -161,7 +140,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Lapsed = the latest order came after a 30+ day gap. Data: Instacart, 3.4M orders from 206,209 customers (US, 2017).",
+                    "value": "\"Lapsed\" = the latest order came after a 30+ day gap. It is a churn proxy: the data cannot show who left for good. Instacart, 206,209 customers (US, 2017).",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#6B7280"
@@ -221,7 +200,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E5E7EB'"
+                      "Value": "'#E2E6EC'"
                     }
                   }
                 }
@@ -230,7 +209,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             }

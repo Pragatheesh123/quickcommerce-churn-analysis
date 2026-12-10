@@ -23,11 +23,11 @@
                       "Entity": "risk_deciles"
                     }
                   },
-                  "Property": "Lapsed %"
+                  "Property": "Safest 10% lapse rate"
                 }
               },
-              "queryRef": "risk_deciles.Lapsed %",
-              "nativeQueryRef": "Lapsed %"
+              "queryRef": "risk_deciles.Safest 10% lapse rate",
+              "nativeQueryRef": "Safest 10% lapse rate"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average lapse rate'"
+                  "Value": "'Safest 10%: went quiet'"
                 }
               }
             }

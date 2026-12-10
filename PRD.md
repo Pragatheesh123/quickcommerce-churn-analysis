@@ -133,7 +133,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 | --- | --- |
 | **Lapse (churn proxy)** | An order whose `days_since_prior_order` = 30 (the cap), i.e. the customer went 30+ days without ordering. |
 | **Lapsed customer** | A customer whose **latest** order (highest order_number, including train/test orders) came after a 30+ day gap. *Chosen 10 Dec 2026 (Week 1); matches the model target. Flags 63,186 of 206,209 customers (30.6%). Rejected: "2+ lapses in history", 52.2%.* |
-| **Lapse-risk label (for the model)** | For each customer, using all orders except the last: target = 1 if the last order's gap is 30+ days, else 0. |
+| **Lapse-risk label (for the model)** | For each customer, using **only the first 3 orders** as features: target = 1 if the last order's gap is 30+ days, else 0. *Changed 10 Dec 2026, approved by Pragatheesh: the all-orders version mostly learned recent gaps, close to the target. 3 orders, not 5, because 21% of customers have only 4-5 orders.* |
 | **Cohort** | Customers grouped by total orders reached (order-number cohorts), since calendar dates are not available. |
 | **Retention curve** | Share of customers who reach order N, for N = 1…100. |
 | **Reorder rate** | Share of items in an order that the customer bought before (`reordered` = 1). |
@@ -176,7 +176,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 - RFM segments (4–6 segments with business names, e.g. "Loyal weekly", "Drifting").
 
 **FR3. Lapse-risk model (Q3)**
-- Features built only from orders before each customer's last order (no leakage).
+- Features built only from each customer's first 3 orders (every customer has 4+, so no leakage).
 - Group split by `user_id` (train/validation/test).
 - Baseline: logistic regression. Main: LightGBM.
 - Report ROC-AUC, PR-AUC, precision and recall in the top 10% riskiest customers.

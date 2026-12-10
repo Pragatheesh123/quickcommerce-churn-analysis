@@ -1,9 +1,15 @@
 table lapsed_by_cohort
 
+	measure 'Lapsed share' = DIVIDE(SUM(lapsed_by_cohort[lapsed_customers]), SUM(lapsed_by_cohort[customers]))
+		formatString: 0.0%
+
+	measure 'Customers with 10 or fewer orders' = DIVIDE(CALCULATE(SUM(lapsed_by_cohort[customers]), lapsed_by_cohort[cohort] IN {"4-5", "6-10"}), SUM(lapsed_by_cohort[customers]))
+		formatString: 0%
+
 	measure 'Lapsed with 10 or fewer orders' = DIVIDE(CALCULATE(SUM(lapsed_by_cohort[lapsed_customers]), lapsed_by_cohort[cohort] IN {"4-5", "6-10"}), SUM(lapsed_by_cohort[lapsed_customers]))
 		formatString: 0%
 
-	measure 'Cohort colour' = IF(SELECTEDVALUE(lapsed_by_cohort[cohort]) IN {"4-5", "6-10"}, "#4F46E5", "#CBD5E1")
+	measure 'Cohort colour' = IF(SELECTEDVALUE(lapsed_by_cohort[cohort]) IN {"4-5", "6-10"}, "#1F3A5F", "#D5DBE3")
 
 	column cohort
 		dataType: string

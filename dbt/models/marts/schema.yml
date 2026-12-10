@@ -24,6 +24,25 @@ models:
       - name: reorder_rate
         tests: [not_null]
 
+  - name: mart_early_features
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: lapsed
+        tests: [not_null]
+      - name: n_orders_used
+        tests:
+          - accepted_values:
+              arguments:
+                values: [3]
+                quote: false
+      - name: gap_1_to_2
+        tests: [not_null]
+      - name: gap_2_to_3
+        tests: [not_null]
+      - name: reorder_rate
+        tests: [not_null]
+
   - name: mart_retention
     columns:
       - name: order_number

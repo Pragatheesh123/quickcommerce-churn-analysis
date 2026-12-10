@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#A5B4FC"
+                      "color": "#A9C4E2",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -31,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Customers leave early: 7 in 10 who lapse had placed 10 orders or fewer",
+                    "value": "Half our customers have 10 or fewer orders, but they are 7 in 10 of those who go quiet",
                     "textStyle": {
                       "fontSize": "18pt",
-                      "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#FFFFFF",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -61,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B4B'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }

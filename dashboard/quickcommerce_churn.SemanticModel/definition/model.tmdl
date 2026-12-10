@@ -9,10 +9,9 @@ model Model
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 ref table lapsed_by_cohort
+ref table lapsed_by_early_gaps
 ref table lapsed_by_usual_gap
-ref table segments
 ref table risk_deciles
-ref table risk_drivers
 ref table model_metrics
 ref table orders_by_day_hour
 ref table bundles

@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "p2_drivers",
+  "name": "p2_early",
   "position": {
     "x": 816,
     "y": 214,
@@ -10,7 +10,7 @@
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "risk_drivers"
+                      "Entity": "lapsed_by_early_gaps"
                     }
                   },
-                  "Property": "driver"
+                  "Property": "early_gaps"
                 }
               },
-              "queryRef": "risk_drivers.driver",
-              "nativeQueryRef": "driver",
-              "displayName": "Reason"
+              "queryRef": "lapsed_by_early_gaps.early_gaps",
+              "nativeQueryRef": "early_gaps",
+              "displayName": "30+ day gaps in first 3 orders"
             }
           ]
         },
@@ -41,18 +41,18 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "risk_drivers"
+                          "Entity": "lapsed_by_early_gaps"
                         }
                       },
-                      "Property": "mean_abs_shap"
+                      "Property": "lapsed_share"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(risk_drivers.mean_abs_shap)",
-              "nativeQueryRef": "Sum of mean_abs_shap",
-              "displayName": "Influence"
+              "queryRef": "Sum(lapsed_by_early_gaps.lapsed_share)",
+              "nativeQueryRef": "Sum of lapsed_share",
+              "displayName": "Share lapsed"
             }
           ]
         }
@@ -61,21 +61,16 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "risk_drivers"
-                      }
-                    },
-                    "Property": "mean_abs_shap"
+                  "SourceRef": {
+                    "Entity": "lapsed_by_early_gaps"
                   }
                 },
-                "Function": 0
+                "Property": "early_gaps"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -89,13 +84,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "50L"
                 }
               }
             }
@@ -122,6 +110,37 @@
           }
         }
       ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#374151'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -132,10 +151,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "risk_drivers"
+                          "Entity": "lapsed_by_early_gaps"
                         }
                       },
-                      "Property": "Driver colour"
+                      "Property": "Early gap colour"
                     }
                   }
                 }
@@ -168,7 +187,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 5 reasons behind a high risk score'"
+                  "Value": "'Share who went quiet, by 30+ day gaps in the first 3 orders'"
                 }
               }
             }

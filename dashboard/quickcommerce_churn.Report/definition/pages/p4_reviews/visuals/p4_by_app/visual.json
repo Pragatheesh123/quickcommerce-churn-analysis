@@ -157,6 +157,17 @@
                   "Value": "11D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#374151'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -169,7 +180,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7E22CE'"
+                      "Value": "'#2F6DB0'"
                     }
                   }
                 }
@@ -210,7 +221,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16A34A'"
+                      "Value": "'#1F9E89'"
                     }
                   }
                 }
@@ -251,7 +262,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F97316'"
+                      "Value": "'#C77C1E'"
                     }
                   }
                 }
@@ -301,7 +312,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 5 complaint themes (% of 1-2 star reviews)'"
+                  "Value": "'Top 5 complaint themes, Sep-Nov 2026 (% of 1-2 star reviews)'"
                 }
               }
             }

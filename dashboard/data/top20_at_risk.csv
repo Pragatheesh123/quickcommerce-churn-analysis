@@ -1,21 +1,21 @@
-user_id,risk,n_prior_orders,avg_gap_last3,main_reason
-69946,0.8030056457051898,5,30.0,Number of earlier orders
-57098,0.8028544904436956,7,30.0,Number of earlier orders
-196630,0.8013802544407997,4,30.0,Number of earlier orders
-80634,0.7984203869779406,4,30.0,Number of earlier orders
-169693,0.7951930857488719,3,30.0,Number of earlier orders
-114488,0.7929566127363028,3,30.0,Number of earlier orders
-96172,0.7915234281030213,5,30.0,Number of earlier orders
-57026,0.7905082060945874,4,30.0,Number of earlier orders
-110921,0.7901211087729412,4,30.0,Number of earlier orders
-145673,0.7897395929641653,3,30.0,Number of earlier orders
-25171,0.7894211488145825,3,30.0,Number of earlier orders
-190911,0.7893296797673645,5,30.0,Number of earlier orders
-39657,0.7844365743713734,5,30.0,Number of earlier orders
-55660,0.7824676546117021,5,30.0,Number of earlier orders
-156333,0.7821654005468947,4,30.0,Number of earlier orders
-127372,0.7821654005468947,4,30.0,Number of earlier orders
-182910,0.7803765610213417,4,30.0,Number of earlier orders
-98959,0.7768494354907678,4,30.0,Number of earlier orders
-69335,0.7759441183175564,4,30.0,Number of earlier orders
-176343,0.7757703499970265,3,30.0,Number of earlier orders
+user_id,risk,gap_1_to_2,gap_2_to_3,main_reason
+199942,0.6949788333615868,30,30,30+ day gaps in first 3 orders
+186802,0.6803182031257653,30,30,30+ day gaps in first 3 orders
+162670,0.6786805150786085,30,30,30+ day gaps in first 3 orders
+14085,0.6712492565034764,30,30,30+ day gaps in first 3 orders
+6866,0.6644151232955968,30,30,30+ day gaps in first 3 orders
+169693,0.6641665126482523,30,30,30+ day gaps in first 3 orders
+25171,0.6638925005116788,30,30,30+ day gaps in first 3 orders
+39944,0.6600303000364832,30,30,30+ day gaps in first 3 orders
+120032,0.6517896683382697,30,30,30+ day gaps in first 3 orders
+80634,0.6475739384804702,30,30,30+ day gaps in first 3 orders
+97776,0.6463301137055041,30,30,30+ day gaps in first 3 orders
+37392,0.6444242416822361,30,30,30+ day gaps in first 3 orders
+74670,0.6443476333308583,30,30,30+ day gaps in first 3 orders
+174556,0.643953863412586,30,30,30+ day gaps in first 3 orders
+98959,0.6436349606080083,30,30,30+ day gaps in first 3 orders
+88695,0.6435754464069631,30,30,30+ day gaps in first 3 orders
+163676,0.6431690738673204,30,30,30+ day gaps in first 3 orders
+202229,0.643107763438518,30,30,30+ day gaps in first 3 orders
+159440,0.6429219752370735,30,30,30+ day gaps in first 3 orders
+187120,0.6419367386790782,30,30,30+ day gaps in first 3 orders

@@ -3,10 +3,10 @@
   "name": "p4_zepto",
   "position": {
     "x": 816,
-    "y": 214,
+    "y": 398,
     "z": 1000,
     "width": 448,
-    "height": 490,
+    "height": 306,
     "tabOrder": 1000
   },
   "visual": {
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F46E5'"
+                      "Value": "'#2F6DB0'"
                     }
                   }
                 }
@@ -153,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EA580C'"
+                      "Value": "'#C77C1E'"
                     }
                   }
                 }
@@ -186,6 +186,88 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F9E89'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "zepto_theme_by_month"
+                          }
+                        },
+                        "Property": "theme"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Poor quality / expired / damaged'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#475569'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "zepto_theme_by_month"
+                          }
+                        },
+                        "Property": "theme"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Refund and support'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -203,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Zepto: late delivery down, prices and fees up (% of complaints)'"
+                  "Value": "'Zepto: % of complaints by month'"
                 }
               }
             }

@@ -16,6 +16,11 @@ def test_one_feature_row_per_customer():
 def test_lapsed_count_matches_readme():
     assert con.execute('select sum(case when lapsed then 1 else 0 end) from mart_user_features').fetchone()[0] == 63186
 
+def test_early_features_one_row_per_customer_same_label():
+    rows, users, lapsed = con.execute('select count(*), count(distinct user_id), sum(case when lapsed then 1 else 0 end) from mart_early_features').fetchone()
+    assert rows == users == 206209
+    assert lapsed == 63186
+
 def test_segments_add_up_to_all_customers():
     segments = pd.read_csv('dashboard/data/segments.csv')
     assert segments['customers'].sum() == 206209

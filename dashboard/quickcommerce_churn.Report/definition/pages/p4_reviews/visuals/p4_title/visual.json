@@ -23,7 +23,8 @@
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#A5B4FC"
+                      "color": "#A9C4E2",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -34,8 +35,8 @@
                     "value": "Refunds and support are the top complaint on Zepto, Blinkit and Instamart",
                     "textStyle": {
                       "fontSize": "18pt",
-                      "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#FFFFFF",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -61,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B4B'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }

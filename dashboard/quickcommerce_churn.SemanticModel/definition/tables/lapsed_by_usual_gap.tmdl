@@ -1,6 +1,6 @@
 table lapsed_by_usual_gap
 
-	measure 'Gap colour' = IF(SELECTEDVALUE(lapsed_by_usual_gap[band]) = "22-30", "#4F46E5", "#CBD5E1")
+	measure 'Gap colour' = IF(SELECTEDVALUE(lapsed_by_usual_gap[band]) = "22-30", "#1F3A5F", "#D5DBE3")
 
 	column band
 		dataType: string

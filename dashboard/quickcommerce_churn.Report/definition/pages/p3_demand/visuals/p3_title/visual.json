@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "STEP 3 OF 4  \u00b7  WHEN AND HOW TO WIN THEM BACK?",
+                    "value": "STEP 3 OF 4  \u00b7  WHAT COULD WIN THEM BACK?",
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#A5B4FC"
+                      "color": "#A9C4E2",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -31,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Remind them at day 20, between 09:00 and 18:00, with a recipe bundle",
+                    "value": "An idea to test: a day-20 reminder with a recipe bundle, sent in the daytime",
                     "textStyle": {
                       "fontSize": "18pt",
-                      "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#FFFFFF",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -61,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E1B4B'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }
