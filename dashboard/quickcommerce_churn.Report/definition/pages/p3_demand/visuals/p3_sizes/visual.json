@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "p3_hours",
+  "name": "p3_sizes",
   "position": {
     "x": 352,
     "y": 214,
     "z": 1000,
-    "width": 340,
+    "width": 448,
     "height": 490,
     "tabOrder": 1000
   },
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "orders_by_day_hour"
+                      "Entity": "ab_sample_size"
                     }
                   },
-                  "Property": "order_hour_of_day"
+                  "Property": "drop_label"
                 }
               },
-              "queryRef": "orders_by_day_hour.order_hour_of_day",
-              "nativeQueryRef": "order_hour_of_day",
-              "displayName": "Hour"
+              "queryRef": "ab_sample_size.drop_label",
+              "nativeQueryRef": "drop_label",
+              "displayName": "Smallest drop to detect"
             }
           ]
         },
@@ -36,17 +36,23 @@
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "orders_by_day_hour"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ab_sample_size"
+                        }
+                      },
+                      "Property": "n_per_arm"
                     }
                   },
-                  "Property": "Share of orders"
+                  "Function": 0
                 }
               },
-              "queryRef": "orders_by_day_hour.Share of orders",
-              "nativeQueryRef": "Share of orders"
+              "queryRef": "Sum(ab_sample_size.n_per_arm)",
+              "nativeQueryRef": "Sum of n_per_arm",
+              "displayName": "Customers per group"
             }
           ]
         }
@@ -58,10 +64,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "orders_by_day_hour"
+                    "Entity": "ab_sample_size"
                   }
                 },
-                "Property": "order_hour_of_day"
+                "Property": "drop_label"
               }
             },
             "direction": "Ascending"
@@ -87,10 +93,55 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#374151'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -107,10 +158,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "orders_by_day_hour"
+                          "Entity": "ab_sample_size"
                         }
                       },
-                      "Property": "Hour colour"
+                      "Property": "Drop colour"
                     }
                   }
                 }
@@ -143,7 +194,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of orders by hour of day'"
+                  "Value": "'Customers needed per group, by the smallest drop we want to detect'"
                 }
               }
             }

@@ -6,11 +6,23 @@ table ab_sample_size
 	measure 'Customers per group' = CALCULATE(SUM(ab_sample_size[n_per_arm]), ab_sample_size[drop_pts] = 2)
 		formatString: #,0
 
+	measure 'Customers in total' = CALCULATE(SUM(ab_sample_size[n_total]), ab_sample_size[drop_pts] = 2)
+		formatString: #,0
+
+	measure 'Drop colour' = IF(SELECTEDVALUE(ab_sample_size[drop_pts]) = 2, "#1F3A5F", "#D5DBE3")
+
 	column drop_pts
 		dataType: int64
 		formatString: 0
 		summarizeBy: none
 		sourceColumn: drop_pts
+		isHidden
+
+	column drop_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drop_label
+		sortByColumn: drop_pts
 
 	column lapse_now_pct
 		dataType: double
@@ -24,14 +36,21 @@ table ab_sample_size
 		summarizeBy: sum
 		sourceColumn: n_per_arm
 
+	column n_total
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_total
+
 	partition ab_sample_size = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "ab_sample_size.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"drop_pts", Int64.Type}, {"lapse_now_pct", type number}, {"lapse_target_pct", type text}, {"n_per_arm", Int64.Type}, {"n_formula_check", type text}, {"n_total", type text}}, "en-US"),
-				    Kept = Table.SelectColumns(Types, {"drop_pts", "lapse_now_pct", "n_per_arm"})
+				    Types = Table.TransformColumnTypes(Headers, {{"drop_pts", Int64.Type}, {"lapse_now_pct", type number}, {"lapse_target_pct", type text}, {"n_per_arm", Int64.Type}, {"n_formula_check", type text}, {"n_total", Int64.Type}}, "en-US"),
+				    Result = Table.AddColumn(Types, "drop_label", each Text.From([drop_pts]) & (if [drop_pts] = 1 then " point" else " points"), type text),
+				    Kept = Table.SelectColumns(Result, {"drop_pts", "drop_label", "lapse_now_pct", "n_per_arm", "n_total"})
 				in
 				    Kept
 

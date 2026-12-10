@@ -23,11 +23,11 @@
                       "Entity": "ab_sample_size"
                     }
                   },
-                  "Property": "Customers per group"
+                  "Property": "Customers in total"
                 }
               },
-              "queryRef": "ab_sample_size.Customers per group",
-              "nativeQueryRef": "Customers per group"
+              "queryRef": "ab_sample_size.Customers in total",
+              "nativeQueryRef": "Customers in total"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers per A/B group'"
+                  "Value": "'Customers in the test'"
                 }
               }
             }

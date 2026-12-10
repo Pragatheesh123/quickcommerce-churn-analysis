@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "When should we contact a drifting customer, and with what offer?",
+                    "value": "Customers who reach day 20 without an order often lapse. Would a reminder help, and how big a test do we need?",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#374151"
@@ -64,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u2022 58% of customers who reach day 20 without an order go on to lapse, and 72% of orders are placed 09:00-18:00.",
+                    "value": "\u2022 58% of customers who reach day 20 without an order go on to lapse: that is the moment to act.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#374151"
@@ -85,7 +85,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "\u2022 The strongest product pairs are recipe ingredients: sweet corn + black beans, cilantro + jalape\u00f1o, hummus + pita chips.",
+                    "value": "\u2022 Detecting a 2-point drop (58.1% to 56.1%) needs 9,615 customers per group. A 1-point drop needs 4 times as many (38,347).",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#374151"
@@ -118,7 +118,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Run the A/B test before rolling it out: 9,615 customers per group can detect a 2-point drop.",
+                    "value": "Run the test with 19,230 customers. Roll out only if lapse falls by 2+ points and complaints do not rise.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "fontWeight": "bold",
@@ -140,7 +140,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "These are separate findings, never tried together, so the reminder is a test, not a result. Instacart data is US 2017: reuse the method, not the exact hours.",
+                    "value": "Designed, not run. The offer ideas (recipe bundles) and the daytime timing come from US 2017 data: reuse the method, pick local items for India.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#6B7280"

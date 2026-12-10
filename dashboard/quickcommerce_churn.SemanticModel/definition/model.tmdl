@@ -13,8 +13,6 @@ ref table lapsed_by_early_gaps
 ref table lapsed_by_usual_gap
 ref table risk_deciles
 ref table model_metrics
-ref table orders_by_day_hour
-ref table bundles
 ref table ab_sample_size
 ref table theme_share_by_app
 ref table zepto_theme_by_month

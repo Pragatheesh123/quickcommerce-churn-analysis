@@ -196,7 +196,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 - Clearly labelled **"designed, not run"**.
 
 **FR7. Dashboard**
-- Power BI, 4 pages: Retention & lapse, At-risk customers & reasons, Demand heatmap, India: reviews.
+- Power BI, 4 pages: Retention & lapse, At-risk customers & reasons, How to test a fix (A/B design), India: reviews. *Changed 10 Dec 2026, approved by Pragatheesh: the demand page used US 2017 hours and bundles that do not carry over to India; the heatmap and bundles stay in notebook 04-05 and the README.*
 - Export as PDF + screenshots in the README (and a public link if published).
 
 **FR8. Memo & README**

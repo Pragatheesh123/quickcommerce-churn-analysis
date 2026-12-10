@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "STEP 3 OF 4  \u00b7  WHAT COULD WIN THEM BACK?",
+                    "value": "STEP 3 OF 4  \u00b7  HOW DO WE TEST A FIX?",
                     "textStyle": {
                       "fontSize": "10pt",
                       "fontWeight": "bold",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "An idea to test: a day-20 reminder with a recipe bundle, sent in the daytime",
+                    "value": "Test a day-20 reminder before rolling it out: 9,615 customers per group",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#FFFFFF",
