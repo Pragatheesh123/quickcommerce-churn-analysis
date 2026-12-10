@@ -1,0 +1,31 @@
+app_label,theme,share_pct
+Blinkit,Late delivery,12.02634011090573
+Instamart,Late delivery,23.544973544973544
+Zepto,Late delivery,18.532782557381122
+Blinkit,Missing or wrong item,5.880314232902033
+Instamart,Missing or wrong item,19.70899470899471
+Zepto,Missing or wrong item,11.951424045718545
+Blinkit,Poor quality / expired / damaged,11.610443622920517
+Instamart,Poor quality / expired / damaged,26.58730158730159
+Zepto,Poor quality / expired / damaged,22.595272851507904
+Blinkit,Refund and support,23.598274799753543
+Instamart,Refund and support,56.87830687830689
+Zepto,Refund and support,45.261980929900304
+Blinkit,"Prices, fees, offers",17.88739987677141
+Instamart,"Prices, fees, offers",25.066137566137563
+Zepto,"Prices, fees, offers",10.451284281144206
+Blinkit,"App, payment, address",10.304990757855823
+Instamart,"App, payment, address",18.452380952380953
+Zepto,"App, payment, address",15.343044383017052
+Blinkit,Delivery partner,8.167744916820704
+Instamart,Delivery partner,12.83068783068783
+Zepto,Delivery partner,11.827188868528124
+Blinkit,Out of stock / area,2.518484288354898
+Instamart,Out of stock / area,4.298941798941799
+Zepto,Out of stock / area,3.108985309190297
+Blinkit,Order cancelled,3.908656808379544
+Instamart,Order cancelled,12.235449735449736
+Zepto,Order cancelled,6.6310525825387465
+Blinkit,No reason given,36.194547134935306
+Instamart,No reason given,10.383597883597883
+Zepto,No reason given,22.234990837655683

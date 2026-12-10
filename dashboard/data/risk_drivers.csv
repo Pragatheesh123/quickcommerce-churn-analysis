@@ -1,0 +1,19 @@
+driver,mean_abs_shap
+Number of earlier orders,0.6727838283067623
+"Avg gap, last 3 orders",0.47446368924245197
+Gap before last order,0.13573633988102635
+"Avg gap, all orders",0.08684466219568038
+Number of earlier lapses,0.05854730038476955
+Share of orders after a lapse,0.04843752820728485
+Gap trend (last 3 vs avg),0.04780795500565007
+Avg basket size,0.04611429425182791
+Reorder rate,0.03849024162845902
+Share of produce,0.03281828571461945
+avg_hour,0.014921608323359942
+share_pantry,0.012753925127905675
+share_household,0.01206937485421894
+share_beverages,0.011047796555702805
+share_snacks,0.010043310496880457
+share_dairy_eggs,0.008905961568896392
+share_babies,0.003998090474362731
+share_frozen,0.003773502157403746

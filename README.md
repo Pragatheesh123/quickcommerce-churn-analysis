@@ -2,6 +2,11 @@
 
 Which customers are about to stop ordering, why do Indian quick-commerce users say they leave, and what should an app stock and push to keep them?
 
+**Deliverables:**
+- One-page memo: [docs/memo.md](docs/memo.md)
+- Dashboard: build guide and data in [dashboard/](dashboard/README.md). Report and screenshots: [TBD]
+- Demo video: [TBD]
+
 Full plan: [PRD.md](PRD.md)
 
 ## Data
@@ -60,7 +65,15 @@ python scripts/load_instacart.py
 python scripts/collect_reviews.py
 cd dbt
 dbt build --profiles-dir .
+cd ..
+jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+pytest
 ```
+
+- `collect_reviews.py` was run once, on 10 Dec 2026. Do not run it again unless you need a fresh copy of the reviews.
+- Notebook 06's accuracy cells need the hand-label files in `data/raw/labels/`. They are not in the repo because they contain review text.
+- Each notebook's last code cell writes the dashboard tables to `dashboard/data/`.
+- `pytest` checks the row counts and the lapsed count, and that no review text appears in the notebooks or the dashboard data.
 
 ## Results
 
@@ -130,7 +143,16 @@ Features use only orders before each customer's latest order. 60/20/20 split by 
 ## Next steps
 
 - Ask Blinkit, Zepto and Swiggy for written permission to compare prices; their terms allow use with consent. Without it, no price data is collected.
+- Finish the hand-check of 100+ review labels, then report the final tagger accuracy (replaces the [TBD] in Q6).
+- Run the day-20 reminder A/B test (designed in Q5) on a real app.
+- Tag Hindi and Hinglish complaints, which the English keyword rules mostly miss.
 
 ## How I used AI
 
-See [docs/ai_work_log.md](docs/ai_work_log.md). Summary: [TBD]
+See [docs/ai_work_log.md](docs/ai_work_log.md).
+
+**Summary:**
+- **Who wrote the code:** Claude Code drafted all 24 code files: 2 scripts, 10 dbt models, 5 dbt tests, 6 notebooks and 1 pytest file. I reviewed and directed every step.
+- **Time:** actual time [TBD], against an estimate without AI of [TBD].
+- **Mistakes caught:** 27 problems in AI-drafted work are logged with how each was caught. Most were caught by checks in the code: totals that must match, a hand-counted example, old vs new outputs compared. Others came from reading the charts and outputs, or from my own review (code too complex).
+- **Mistake that got published:** one reached GitHub before it was caught. An edit script emptied the README. It was restored in the next commit.

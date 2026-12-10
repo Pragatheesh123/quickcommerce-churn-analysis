@@ -1,0 +1,4 @@
+drop_pts,lapse_now_pct,lapse_target_pct,n_per_arm,n_formula_check,n_total
+1,58.1,57.1,38347,38345,76694
+2,58.1,56.1,9615,9612,19230
+3,58.1,55.1,4285,4282,8570

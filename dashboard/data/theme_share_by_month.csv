@@ -1,0 +1,105 @@
+app_label,review_month,complaints,theme,share_pct
+Blinkit,2026-09-01,7522,Late delivery,12.3
+Blinkit,2026-10-01,6793,Late delivery,10.8
+Blinkit,2026-11-01,6517,Late delivery,13.0
+Instamart,2026-01-01,135,Late delivery,22.2
+Instamart,2026-02-01,113,Late delivery,31.0
+Instamart,2026-03-01,159,Late delivery,23.3
+Instamart,2026-04-01,163,Late delivery,31.3
+Instamart,2026-05-01,149,Late delivery,28.9
+Instamart,2026-06-01,137,Late delivery,19.7
+Instamart,2026-07-01,140,Late delivery,19.3
+Instamart,2026-08-01,148,Late delivery,16.2
+Instamart,2026-09-01,143,Late delivery,24.5
+Instamart,2026-10-01,104,Late delivery,21.2
+Instamart,2026-11-01,87,Late delivery,20.7
+Zepto,2025-12-01,1912,Late delivery,17.9
+Zepto,2026-01-01,2158,Late delivery,18.1
+Zepto,2026-02-01,2413,Late delivery,19.4
+Zepto,2026-03-01,2853,Late delivery,23.3
+Zepto,2026-04-01,3214,Late delivery,21.8
+Zepto,2026-05-01,3624,Late delivery,24.4
+Zepto,2026-06-01,2909,Late delivery,20.5
+Zepto,2026-07-01,2913,Late delivery,14.9
+Zepto,2026-08-01,3020,Late delivery,14.7
+Zepto,2026-09-01,2610,Late delivery,14.3
+Zepto,2026-10-01,2164,Late delivery,13.9
+Zepto,2026-11-01,1872,Late delivery,15.0
+Blinkit,2026-09-01,7522,Poor quality / expired / damaged,11.6
+Blinkit,2026-10-01,6793,Poor quality / expired / damaged,12.6
+Blinkit,2026-11-01,6517,Poor quality / expired / damaged,10.6
+Instamart,2026-01-01,135,Poor quality / expired / damaged,25.9
+Instamart,2026-02-01,113,Poor quality / expired / damaged,23.0
+Instamart,2026-03-01,159,Poor quality / expired / damaged,30.2
+Instamart,2026-04-01,163,Poor quality / expired / damaged,20.2
+Instamart,2026-05-01,149,Poor quality / expired / damaged,29.5
+Instamart,2026-06-01,137,Poor quality / expired / damaged,26.3
+Instamart,2026-07-01,140,Poor quality / expired / damaged,33.6
+Instamart,2026-08-01,148,Poor quality / expired / damaged,27.0
+Instamart,2026-09-01,143,Poor quality / expired / damaged,28.0
+Instamart,2026-10-01,104,Poor quality / expired / damaged,22.1
+Instamart,2026-11-01,87,Poor quality / expired / damaged,26.4
+Zepto,2025-12-01,1912,Poor quality / expired / damaged,16.1
+Zepto,2026-01-01,2158,Poor quality / expired / damaged,20.7
+Zepto,2026-02-01,2413,Poor quality / expired / damaged,20.1
+Zepto,2026-03-01,2853,Poor quality / expired / damaged,16.3
+Zepto,2026-04-01,3214,Poor quality / expired / damaged,24.5
+Zepto,2026-05-01,3624,Poor quality / expired / damaged,24.0
+Zepto,2026-06-01,2909,Poor quality / expired / damaged,24.8
+Zepto,2026-07-01,2913,Poor quality / expired / damaged,26.4
+Zepto,2026-08-01,3020,Poor quality / expired / damaged,27.4
+Zepto,2026-09-01,2610,Poor quality / expired / damaged,23.7
+Zepto,2026-10-01,2164,Poor quality / expired / damaged,22.6
+Zepto,2026-11-01,1872,Poor quality / expired / damaged,20.7
+Blinkit,2026-09-01,7522,Refund and support,22.5
+Blinkit,2026-10-01,6793,Refund and support,23.5
+Blinkit,2026-11-01,6517,Refund and support,24.0
+Instamart,2026-01-01,135,Refund and support,54.8
+Instamart,2026-02-01,113,Refund and support,60.2
+Instamart,2026-03-01,159,Refund and support,57.2
+Instamart,2026-04-01,163,Refund and support,57.7
+Instamart,2026-05-01,149,Refund and support,55.7
+Instamart,2026-06-01,137,Refund and support,54.0
+Instamart,2026-07-01,140,Refund and support,48.6
+Instamart,2026-08-01,148,Refund and support,58.1
+Instamart,2026-09-01,143,Refund and support,52.4
+Instamart,2026-10-01,104,Refund and support,65.4
+Instamart,2026-11-01,87,Refund and support,62.1
+Zepto,2025-12-01,1912,Refund and support,39.5
+Zepto,2026-01-01,2158,Refund and support,46.0
+Zepto,2026-02-01,2413,Refund and support,45.3
+Zepto,2026-03-01,2853,Refund and support,38.3
+Zepto,2026-04-01,3214,Refund and support,45.2
+Zepto,2026-05-01,3624,Refund and support,46.1
+Zepto,2026-06-01,2909,Refund and support,43.8
+Zepto,2026-07-01,2913,Refund and support,47.8
+Zepto,2026-08-01,3020,Refund and support,50.9
+Zepto,2026-09-01,2610,Refund and support,46.4
+Zepto,2026-10-01,2164,Refund and support,47.6
+Zepto,2026-11-01,1872,Refund and support,45.5
+Blinkit,2026-09-01,7522,"Prices, fees, offers",17.1
+Blinkit,2026-10-01,6793,"Prices, fees, offers",18.0
+Blinkit,2026-11-01,6517,"Prices, fees, offers",18.9
+Instamart,2026-01-01,135,"Prices, fees, offers",18.5
+Instamart,2026-02-01,113,"Prices, fees, offers",16.8
+Instamart,2026-03-01,159,"Prices, fees, offers",25.2
+Instamart,2026-04-01,163,"Prices, fees, offers",31.3
+Instamart,2026-05-01,149,"Prices, fees, offers",31.5
+Instamart,2026-06-01,137,"Prices, fees, offers",29.9
+Instamart,2026-07-01,140,"Prices, fees, offers",24.3
+Instamart,2026-08-01,148,"Prices, fees, offers",23.0
+Instamart,2026-09-01,143,"Prices, fees, offers",26.6
+Instamart,2026-10-01,104,"Prices, fees, offers",13.5
+Instamart,2026-11-01,87,"Prices, fees, offers",27.6
+Zepto,2025-12-01,1912,"Prices, fees, offers",9.0
+Zepto,2026-01-01,2158,"Prices, fees, offers",8.6
+Zepto,2026-02-01,2413,"Prices, fees, offers",9.1
+Zepto,2026-03-01,2853,"Prices, fees, offers",9.6
+Zepto,2026-04-01,3214,"Prices, fees, offers",9.7
+Zepto,2026-05-01,3624,"Prices, fees, offers",8.9
+Zepto,2026-06-01,2909,"Prices, fees, offers",9.5
+Zepto,2026-07-01,2913,"Prices, fees, offers",10.5
+Zepto,2026-08-01,3020,"Prices, fees, offers",10.0
+Zepto,2026-09-01,2610,"Prices, fees, offers",13.2
+Zepto,2026-10-01,2164,"Prices, fees, offers",12.1
+Zepto,2026-11-01,1872,"Prices, fees, offers",15.5

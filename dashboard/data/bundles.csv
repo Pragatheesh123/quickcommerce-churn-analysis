@@ -1,0 +1,21 @@
+rank,product_a,product_b,n_both,n_customers,lift
+1,Organic Whole Kernel Sweet Corn No Salt Added,No Salt Added Black Beans,1866,1223,16.865402951271477
+2,Blackberries,Raspberries,5890,2135,14.368223257432902
+3,Organic Whole Kernel Sweet Corn No Salt Added,Organic Black Beans,1826,1211,12.127421153674758
+4,Organic Cilantro,Organic Jalapeno Pepper,4204,2681,9.594218431147333
+5,Jalapeno Peppers,Bunched Cilantro,5758,3722,9.552700089900295
+6,Green Onions,Bunched Cilantro,3303,2167,8.788999125033992
+7,Original Hummus,Sea Salt Pita Chips,2993,1642,8.115365798575391
+8,Organic Diced Tomatoes,Organic Black Beans,1999,1434,7.688086666312872
+9,Bunched Cilantro,Red Onion,4267,2820,7.0053462206258965
+10,Organic Leek,Organic Italian Parsley Bunch,2590,1832,6.98255211644394
+11,Organic Mint,Organic Ginger Root,2201,1545,6.880143814163151
+12,Red Raspberries,Organic Blackberries,3289,1642,6.531099706153279
+13,Bunched Cilantro,Fresh Ginger Root,2171,1549,6.3528530202234785
+14,Jalapeno Peppers,Organic Cilantro,5840,3714,6.3449795855504645
+15,Limes,Poblano Pepper,1799,1264,6.30974853594418
+16,Limes,Bunched Cilantro,12491,7474,6.271837570613106
+17,Whole Milk Plain Yogurt,Organic Whole Milk,4083,1255,6.234614684189748
+18,Organic Coconut Milk,Organic Ginger Root,2747,2067,6.220812117479654
+19,Limes,Organic Jalapeno Pepper,5427,3262,6.123119776156945
+20,Jalapeno Peppers,Limes,11393,6550,6.119578614116391
