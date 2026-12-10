@@ -303,17 +303,17 @@ quickcommerce-churn/
 ## 11. Definition of done (acceptance criteria)
 
 - [ ] Repo runs from scratch with documented commands (`pip install -r requirements.txt`, load script, `dbt build`, notebooks).
-- [ ] All dbt tests and pytest checks pass.
+- [x] All dbt tests and pytest checks pass.
 - [ ] Every number in README, memo and dashboard traces to a notebook cell or SQL model.
-- [ ] Data limits (section 4) stated in the README.
-- [ ] Model metrics reported on a held-out test set, with a logistic baseline for comparison.
-- [ ] A/B test labelled "designed, not run".
+- [x] Data limits (section 4) stated in the README.
+- [x] Model metrics reported on a held-out test set, with a logistic baseline for comparison.
+- [x] A/B test labelled "designed, not run".
 - [ ] Dashboard: 4 pages, readable in 10 seconds per page.
-- [ ] Review data holds no personal fields; collection notes record terms checked, dates, settings and row counts.
+- [x] Review data holds no personal fields; collection notes record terms checked, dates, settings and row counts.
 - [x] Review theme tagger accuracy reported on the hand-labelled sample (all 200 checked by hand, 10 Dec 2026).
-- [ ] Review bias and one-day snapshot limits stated in the README.
+- [x] Review bias and one-day snapshot limits stated in the README.
 - [ ] Memo fits one page.
-- [ ] AI work log has an entry for every session, including at least the AI errors caught.
+- [x] AI work log has an entry for every session, including at least the AI errors caught.
 - [ ] Demo video (≤3 minutes) linked.
 
 ## 12. AI work log template (`docs/ai_work_log.md`)
