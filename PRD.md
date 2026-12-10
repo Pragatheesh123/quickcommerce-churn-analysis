@@ -142,7 +142,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 | **Demand index** | Orders (or items) in a department for an hour × day cell, divided by the department's average cell. |
 | **RFM** | Recency = gap before latest order; Frequency = total orders; Monetary proxy = average basket size (no prices). |
 | **Complaint review** | A review with rating 1 or 2. *Confirmed 10 Dec 2026.* |
-| **Review theme** | One of 9, set 10 Dec 2026 from a read of 200 complaint reviews: late delivery; missing or wrong item; poor quality, expired or damaged; refund and customer support; prices, fees and offers; app, payment or address problems; rude delivery partner; out of stock or area not served; no reason given (none of the others). A review can carry more than one theme. *Confirmed 10 Dec 2026.* |
+| **Review theme** | One of 10, set 10 Dec 2026 from a read of 200 complaint reviews: late delivery; missing or wrong item; poor quality, expired or damaged; refund and customer support; prices, fees and offers; app, payment or address problems; rude delivery partner; out of stock or area not served; order cancelled; no reason given (none of the others). A review can carry more than one theme. *Confirmed 10 Dec 2026; "order cancelled" added the same day after the labelled sample and NMF both showed it.* |
 | **Theme share** | Complaint reviews tagged with a theme ÷ all complaint reviews, per app per month. *Confirmed 10 Dec 2026.* |
 | **Instamart review** | A Swiggy review whose text mentions "instamart" or "grocer". *Confirmed 10 Dec 2026.* Other Swiggy reviews (food delivery) are left out. |
 | ~~Basket price~~ *(dropped v1.2)* | Sum of selling prices for items available on all three apps at a pincode. |
