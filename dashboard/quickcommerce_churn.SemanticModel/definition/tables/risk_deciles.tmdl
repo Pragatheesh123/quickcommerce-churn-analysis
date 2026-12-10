@@ -1,43 +1,34 @@
 table risk_deciles
-	lineageTag: 26c3bc9b-f724-4210-8142-6db4ff52c1f8
 
 	measure 'Lapsed %' = DIVIDE(SUM(risk_deciles[lapsed_customers]), SUM(risk_deciles[customers]))
 		formatString: 0.0%
-		lineageTag: 25a55dde-94b3-436d-9a61-2cbcd59b44cc
 
 	measure 'Riskiest 10% lapse rate' = CALCULATE([Lapsed %], risk_deciles[decile] = 10)
 		formatString: 0.0%
-		lineageTag: a4744eac-fc53-43d9-b312-a1dabf65d20a
 
 	measure 'Safest 10% lapse rate' = CALCULATE([Lapsed %], risk_deciles[decile] = 1)
 		formatString: 0.0%
-		lineageTag: d5e1e274-35d7-49d4-83a3-e31dd149e0e4
-
-	measure 'Decile colour' = IF(SELECTEDVALUE(risk_deciles[decile]) = 10, "#1F3A5F", "#D5DBE3")
-		lineageTag: 465762a0-0ba3-481c-9a2a-535dfeac8fd3
 
 	measure 'Riskiest vs safest' = DIVIDE([Riskiest 10% lapse rate], [Safest 10% lapse rate])
 		formatString: 0.0"x"
-		lineageTag: c3ee4e54-d10f-46a5-8bd4-8673b6719606
+
+	measure 'Decile colour' = IF(SELECTEDVALUE(risk_deciles[decile]) = 10, "#1F3A5F", "#D5DBE3")
 
 	column decile
 		dataType: int64
 		formatString: 0
-		lineageTag: d247b374-7499-489c-a231-4da6dd10936d
 		summarizeBy: none
 		sourceColumn: decile
 
 	column customers
 		dataType: int64
 		formatString: #,0
-		lineageTag: 7f228eec-20da-4105-ac90-72cc9c55355d
 		summarizeBy: sum
 		sourceColumn: customers
 
 	column lapsed_customers
 		dataType: double
 		formatString: #,0
-		lineageTag: 0bf2d874-f98d-4c83-8c89-4c450480e452
 		summarizeBy: sum
 		sourceColumn: lapsed_customers
 
@@ -53,4 +44,3 @@ table risk_deciles
 				    Kept
 
 	annotation PBI_ResultType = Table
-

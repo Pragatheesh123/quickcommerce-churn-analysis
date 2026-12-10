@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "STEP 3 OF 4  ·  HOW DO WE TEST A FIX?",
+                    "value": "STEP 3 OF 4  \u00b7  HOW DO WE TEST A FIX?",
                     "textStyle": {
                       "fontSize": "9pt",
                       "fontWeight": "bold",

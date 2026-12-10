@@ -1,28 +1,21 @@
 table lapsed_by_cohort
-	lineageTag: ef5bc924-f118-442e-ba63-eb8ca2d063aa
 
 	measure 'All customers' = SUM(lapsed_by_cohort[customers])
 		formatString: #,0
-		lineageTag: f763b524-dddf-42f8-b190-939ee941fce4
 
 	measure 'Lapsed share' = DIVIDE(SUM(lapsed_by_cohort[lapsed_customers]), SUM(lapsed_by_cohort[customers]))
 		formatString: 0.0%
-		lineageTag: 103aa3e5-23ae-48c8-9a9b-b50591489379
 
 	measure 'Customers with 10 or fewer orders' = DIVIDE(CALCULATE(SUM(lapsed_by_cohort[customers]), lapsed_by_cohort[cohort] IN {"4-5", "6-10"}), SUM(lapsed_by_cohort[customers]))
 		formatString: 0%
-		lineageTag: c0e5df27-40c9-4510-b8d9-c4abdd9bcb7a
 
 	measure 'Lapsed with 10 or fewer orders' = DIVIDE(CALCULATE(SUM(lapsed_by_cohort[lapsed_customers]), lapsed_by_cohort[cohort] IN {"4-5", "6-10"}), SUM(lapsed_by_cohort[lapsed_customers]))
 		formatString: 0%
-		lineageTag: 4c005f0b-b9b1-4e0d-8bf9-4d4302df1540
 
 	measure 'Cohort colour' = IF(SELECTEDVALUE(lapsed_by_cohort[cohort]) IN {"4-5", "6-10"}, "#1F3A5F", "#D5DBE3")
-		lineageTag: 092f97ef-ae1a-4ece-91a2-bd5b561bd300
 
 	column cohort
 		dataType: string
-		lineageTag: 6ea5f2f0-cec9-4d36-bb57-9e47a06c7083
 		summarizeBy: none
 		sourceColumn: cohort
 		sortByColumn: cohort_order
@@ -30,31 +23,27 @@ table lapsed_by_cohort
 	column customers
 		dataType: int64
 		formatString: #,0
-		lineageTag: b1286270-6fca-4ff6-b8df-f39144f0bab6
 		summarizeBy: sum
 		sourceColumn: customers
 
 	column lapsed_customers
 		dataType: double
 		formatString: #,0
-		lineageTag: 5b0e8397-9d27-4b74-a111-d8d48a3b5274
 		summarizeBy: sum
 		sourceColumn: lapsed_customers
 
 	column lapsed_share
 		dataType: double
 		formatString: 0.0%
-		lineageTag: 57902e86-f931-492e-b1df-c74e845c358b
 		summarizeBy: none
 		sourceColumn: lapsed_share
 
 	column cohort_order
 		dataType: int64
-		isHidden
 		formatString: 0
-		lineageTag: 0424092e-fda2-4523-aa84-967eb84d3d47
 		summarizeBy: none
 		sourceColumn: cohort_order
+		isHidden
 
 	partition lapsed_by_cohort = m
 		mode: import
@@ -69,4 +58,3 @@ table lapsed_by_cohort
 				    Kept
 
 	annotation PBI_ResultType = Table
-

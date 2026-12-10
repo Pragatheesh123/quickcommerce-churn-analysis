@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quiet customers with ≤10 orders'"
+                  "Value": "'Quiet customers with \u226410 orders'"
                 }
               }
             }

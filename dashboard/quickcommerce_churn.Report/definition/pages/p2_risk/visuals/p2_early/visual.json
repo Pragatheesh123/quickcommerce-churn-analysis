@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_early",
   "position": {
     "x": 437,
     "y": 190,
     "z": 1000,
-    "height": 462,
     "width": 405,
+    "height": 462,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "lapsed_by_early_gaps.early_gaps",
               "nativeQueryRef": "early_gaps",
-              "active": true,
               "displayName": "30+ day gaps in first 3 orders"
             }
           ]
@@ -73,7 +72,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

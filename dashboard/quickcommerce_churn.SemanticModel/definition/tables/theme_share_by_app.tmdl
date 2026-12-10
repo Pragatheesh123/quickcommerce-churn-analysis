@@ -1,34 +1,27 @@
 table theme_share_by_app
-	lineageTag: 564fd32a-a30d-4b6f-a172-85ec9db4afe9
 
 	measure 'Instamart support' = DIVIDE(CALCULATE(SUM(theme_share_by_app[share_pct]), theme_share_by_app[app_label] = "Instamart", theme_share_by_app[theme] = "Refund and support"), 100)
 		formatString: 0%
-		lineageTag: 1eb66602-2547-4672-bfb1-d83acb02cc8e
 
 	measure 'Zepto support' = DIVIDE(CALCULATE(SUM(theme_share_by_app[share_pct]), theme_share_by_app[app_label] = "Zepto", theme_share_by_app[theme] = "Refund and support"), 100)
 		formatString: 0%
-		lineageTag: 3530c198-5474-422b-945d-b330a0460022
 
 	measure 'Blinkit support' = DIVIDE(CALCULATE(SUM(theme_share_by_app[share_pct]), theme_share_by_app[app_label] = "Blinkit", theme_share_by_app[theme] = "Refund and support"), 100)
 		formatString: 0%
-		lineageTag: b0b532d7-1152-4ed7-b814-ed28419a64f5
 
 	column app_label
 		dataType: string
-		lineageTag: 8f5b94cb-a71e-4e60-9eec-2d4b24163c40
 		summarizeBy: none
 		sourceColumn: app_label
 
 	column theme
 		dataType: string
-		lineageTag: 958c9e60-bd10-4718-bca7-2573ef715ef9
 		summarizeBy: none
 		sourceColumn: theme
 
 	column share_pct
 		dataType: double
 		formatString: 0.0
-		lineageTag: 16fa4993-307f-4183-bae2-509a5ac0f025
 		summarizeBy: none
 		sourceColumn: share_pct
 
@@ -39,10 +32,9 @@ table theme_share_by_app
 				    Source = Csv.Document(File.Contents(DataFolder & "theme_share_by_app.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Types = Table.TransformColumnTypes(Headers, {{"app_label", type text}, {"theme", type text}, {"share_pct", type number}}, "en-US"),
-				    Result = Table.ReplaceValue(Table.SelectRows(Types, each List.Contains({"Refund and support", "Poor quality / expired / damaged", "Prices, fees, offers", "Late delivery", "App, payment, address"}, [theme])), "Poor quality / expired / damaged", "Poor quality", Replacer.ReplaceValue, {"theme"}),
+				    Result = Table.ReplaceValue(Table.ReplaceValue(Table.SelectRows(Types, each List.Contains({"Refund and support", "Poor quality / expired / damaged", "Prices, fees, offers", "Late delivery", "App, payment, address"}, [theme])), "Poor quality / expired / damaged", "Poor quality", Replacer.ReplaceValue, {"theme"}), "App, payment, address", "App / payment", Replacer.ReplaceValue, {"theme"}),
 				    Kept = Table.SelectColumns(Result, {"app_label", "theme", "share_pct"})
 				in
 				    Kept
 
 	annotation PBI_ResultType = Table
-

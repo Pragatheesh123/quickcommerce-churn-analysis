@@ -1,12 +1,9 @@
 table lapsed_by_usual_gap
-	lineageTag: 51a0971b-27ae-4304-b36f-8adfb7ef0633
 
 	measure 'Gap colour' = IF(SELECTEDVALUE(lapsed_by_usual_gap[band]) = "22-30", "#1F3A5F", "#D5DBE3")
-		lineageTag: 6b121b1f-e116-4d22-9d3b-f3a34aac1085
 
 	column band
 		dataType: string
-		lineageTag: 69b8495a-e9f7-47fd-bb79-53230b22667e
 		summarizeBy: none
 		sourceColumn: band
 		sortByColumn: band_order
@@ -14,24 +11,21 @@ table lapsed_by_usual_gap
 	column customers
 		dataType: int64
 		formatString: #,0
-		lineageTag: 91c73ef8-f739-4a27-b9d2-ebe492f21758
 		summarizeBy: sum
 		sourceColumn: customers
 
 	column lapsed_share
 		dataType: double
 		formatString: 0.0%
-		lineageTag: cff48bb7-53b6-44e2-89db-dd07356a525c
 		summarizeBy: none
 		sourceColumn: lapsed_share
 
 	column band_order
 		dataType: int64
-		isHidden
 		formatString: 0
-		lineageTag: de1c3aba-d355-4b32-84cd-8eabfb576692
 		summarizeBy: none
 		sourceColumn: band_order
+		isHidden
 
 	partition lapsed_by_usual_gap = m
 		mode: import
@@ -46,4 +40,3 @@ table lapsed_by_usual_gap
 				    Kept
 
 	annotation PBI_ResultType = Table
-

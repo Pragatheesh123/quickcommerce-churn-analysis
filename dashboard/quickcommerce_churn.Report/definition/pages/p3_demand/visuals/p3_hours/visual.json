@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_hours",
   "position": {
     "x": 437,
     "y": 286,
     "z": 1000,
-    "height": 366,
     "width": 405,
+    "height": 366,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,6 @@
               },
               "queryRef": "orders_by_day_hour.order_hour_of_day",
               "nativeQueryRef": "order_hour_of_day",
-              "active": true,
               "displayName": "Hour"
             }
           ]
@@ -67,7 +66,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

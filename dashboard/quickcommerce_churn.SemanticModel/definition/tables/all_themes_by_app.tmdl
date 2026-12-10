@@ -1,26 +1,21 @@
 table all_themes_by_app
-	lineageTag: 07f14be8-475f-4202-984f-7cdba5a3ab17
 
 	measure 'Blinkit no reason' = DIVIDE(CALCULATE(SUM(all_themes_by_app[share_pct]), all_themes_by_app[app_label] = "Blinkit", all_themes_by_app[theme] = "No reason given"), 100)
 		formatString: 0%
-		lineageTag: 5b2f18b7-ee0c-4ff6-88d6-3ec38bb3f931
 
 	column app_label
 		dataType: string
-		lineageTag: 4787d181-549d-4100-aa26-6a0104e6d4ac
 		summarizeBy: none
 		sourceColumn: app_label
 
 	column theme
 		dataType: string
-		lineageTag: e806aa60-db4e-45e3-9fea-060c2a652f55
 		summarizeBy: none
 		sourceColumn: theme
 
 	column share_pct
 		dataType: double
 		formatString: 0.0
-		lineageTag: 27327a97-68ae-407e-bfbf-f910f07a7207
 		summarizeBy: none
 		sourceColumn: share_pct
 
@@ -36,4 +31,3 @@ table all_themes_by_app
 				    Kept
 
 	annotation PBI_ResultType = Table
-

@@ -8,8 +8,6 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode"]
-
 ref table lapsed_by_cohort
 ref table lapsed_by_usual_gap
 ref table retention
@@ -21,10 +19,7 @@ ref table ab_sample_size
 ref table orders_by_day_hour
 ref table bundles
 ref table theme_share_by_app
+ref table apps
 ref table all_themes_by_app
 ref table zepto_theme_by_month
 ref table complaints_by_month
-ref table apps
-
-ref cultureInfo en-US
-
