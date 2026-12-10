@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_drivers",
   "position": {
-    "x": 660,
-    "y": 82,
+    "x": 816,
+    "y": 214,
     "z": 1000,
-    "width": 600,
-    "height": 320,
+    "width": 448,
+    "height": 490,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "risk_drivers.driver",
               "nativeQueryRef": "driver",
-              "displayName": "driver"
+              "displayName": "Reason"
             }
           ]
         },
@@ -52,7 +52,7 @@
               },
               "queryRef": "Sum(risk_drivers.mean_abs_shap)",
               "nativeQueryRef": "Sum of mean_abs_shap",
-              "displayName": "mean abs shap"
+              "displayName": "Influence"
             }
           ]
         }
@@ -91,6 +91,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
             }
           }
         }
@@ -98,6 +105,13 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -105,6 +119,37 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "risk_drivers"
+                        }
+                      },
+                      "Property": "Driver colour"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -123,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 drivers of lapse risk (mean |SHAP|)'"
+                  "Value": "'Top 5 reasons behind a high risk score'"
                 }
               }
             }

@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "7 in 10 orders arrive 09:00-18:00, and the best bundles are recipes",
+                    "value": "STEP 3 OF 4  \u00b7  WHEN AND HOW TO WIN THEM BACK?",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#A5B4FC"
                     }
                   }
                 ]
@@ -31,10 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "3.3M Instacart orders (US, 2017)  \u00b7  use the method, not the exact hours, for an Indian dark store",
+                    "value": "Remind them at day 20, between 09:00 and 18:00, with a recipe bundle",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#C7D2FE"
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]

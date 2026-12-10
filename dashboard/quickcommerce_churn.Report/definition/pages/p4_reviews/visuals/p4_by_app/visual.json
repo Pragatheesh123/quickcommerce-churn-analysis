@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4_by_app",
   "position": {
-    "x": 20,
-    "y": 82,
+    "x": 352,
+    "y": 214,
     "z": 1000,
-    "width": 620,
-    "height": 630,
+    "width": 448,
+    "height": 490,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "theme_share_by_app.theme",
               "nativeQueryRef": "theme",
-              "displayName": "theme"
+              "displayName": "Theme"
             }
           ]
         },
@@ -47,7 +47,7 @@
               },
               "queryRef": "theme_share_by_app.app_label",
               "nativeQueryRef": "app_label",
-              "displayName": "app label"
+              "displayName": "App"
             }
           ]
         },
@@ -71,7 +71,7 @@
               },
               "queryRef": "Sum(theme_share_by_app.share_pct)",
               "nativeQueryRef": "Sum of share_pct",
-              "displayName": "share %"
+              "displayName": "% of complaints"
             }
           ]
         }
@@ -101,6 +101,66 @@
       }
     },
     "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "dataPoint": [
         {
           "properties": {
@@ -225,32 +285,6 @@
             ]
           }
         }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -267,7 +301,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% of 1-2 star reviews mentioning each theme'"
+                  "Value": "'Top 5 complaint themes (% of 1-2 star reviews)'"
                 }
               }
             }

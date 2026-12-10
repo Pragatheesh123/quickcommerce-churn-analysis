@@ -1,5 +1,10 @@
 table lapsed_by_cohort
 
+	measure 'Lapsed with 10 or fewer orders' = DIVIDE(CALCULATE(SUM(lapsed_by_cohort[lapsed_customers]), lapsed_by_cohort[cohort] IN {"4-5", "6-10"}), SUM(lapsed_by_cohort[lapsed_customers]))
+		formatString: 0%
+
+	measure 'Cohort colour' = IF(SELECTEDVALUE(lapsed_by_cohort[cohort]) IN {"4-5", "6-10"}, "#4F46E5", "#CBD5E1")
+
 	column cohort
 		dataType: string
 		summarizeBy: none
@@ -17,12 +22,6 @@ table lapsed_by_cohort
 		formatString: #,0
 		summarizeBy: sum
 		sourceColumn: lapsed_customers
-
-	column median_gap
-		dataType: double
-		formatString: 0.0
-		summarizeBy: none
-		sourceColumn: median_gap
 
 	column lapsed_share
 		dataType: double
@@ -43,9 +42,9 @@ table lapsed_by_cohort
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "lapsed_by_cohort.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"cohort", type text}, {"customers", Int64.Type}, {"lapsed_customers", type number}, {"median_gap", type number}, {"lapsed_share", type number}}, "en-US"),
+				    Types = Table.TransformColumnTypes(Headers, {{"cohort", type text}, {"customers", Int64.Type}, {"lapsed_customers", type number}, {"median_gap", type text}, {"lapsed_share", type number}}, "en-US"),
 				    Result = Table.AddIndexColumn(Types, "cohort_order", 1, 1, Int64.Type),
-				    Kept = Table.SelectColumns(Result, {"cohort", "customers", "lapsed_customers", "median_gap", "lapsed_share", "cohort_order"})
+				    Kept = Table.SelectColumns(Result, {"cohort", "customers", "lapsed_customers", "lapsed_share", "cohort_order"})
 				in
 				    Kept
 

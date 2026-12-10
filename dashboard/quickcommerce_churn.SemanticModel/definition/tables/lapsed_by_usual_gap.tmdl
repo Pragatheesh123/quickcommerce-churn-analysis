@@ -1,0 +1,42 @@
+table lapsed_by_usual_gap
+
+	measure 'Gap colour' = IF(SELECTEDVALUE(lapsed_by_usual_gap[band]) = "22-30", "#4F46E5", "#CBD5E1")
+
+	column band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: band
+		sortByColumn: band_order
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: customers
+
+	column lapsed_share
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: lapsed_share
+
+	column band_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: band_order
+		isHidden
+
+	partition lapsed_by_usual_gap = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "lapsed_by_usual_gap.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"band", type text}, {"customers", Int64.Type}, {"lapsed_share", type number}}, "en-US"),
+				    Result = Table.AddIndexColumn(Types, "band_order", 1, 1, Int64.Type),
+				    Kept = Table.SelectColumns(Result, {"band", "customers", "lapsed_share", "band_order"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

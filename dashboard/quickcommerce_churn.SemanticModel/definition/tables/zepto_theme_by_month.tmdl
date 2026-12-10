@@ -11,12 +11,6 @@ table zepto_theme_by_month
 		summarizeBy: none
 		sourceColumn: review_month
 
-	column complaints
-		dataType: int64
-		formatString: #,0
-		summarizeBy: sum
-		sourceColumn: complaints
-
 	column theme
 		dataType: string
 		summarizeBy: none
@@ -34,9 +28,9 @@ table zepto_theme_by_month
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "theme_share_by_month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"app_label", type text}, {"review_month", type datetime}, {"complaints", Int64.Type}, {"theme", type text}, {"share_pct", type number}}, "en-US"),
-				    Result = Table.SelectRows(Types, each [app_label] = "Zepto"),
-				    Kept = Table.SelectColumns(Result, {"app_label", "review_month", "complaints", "theme", "share_pct"})
+				    Types = Table.TransformColumnTypes(Headers, {{"app_label", type text}, {"review_month", type datetime}, {"complaints", type text}, {"theme", type text}, {"share_pct", type number}}, "en-US"),
+				    Result = Table.SelectRows(Types, each [app_label] = "Zepto" and ([theme] = "Late delivery" or [theme] = "Prices, fees, offers")),
+				    Kept = Table.SelectColumns(Result, {"app_label", "review_month", "theme", "share_pct"})
 				in
 				    Kept
 

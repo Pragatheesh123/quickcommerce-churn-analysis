@@ -20,44 +20,14 @@ table segments
 		summarizeBy: sum
 		sourceColumn: customers
 
-	column median_recency
-		dataType: double
-		formatString: 0.0
-		summarizeBy: none
-		sourceColumn: median_recency
-
-	column median_orders
-		dataType: double
-		formatString: 0.0
-		summarizeBy: none
-		sourceColumn: median_orders
-
-	column avg_basket
-		dataType: double
-		formatString: 0.0
-		summarizeBy: none
-		sourceColumn: avg_basket
-
-	column reorder_pct
-		dataType: double
-		formatString: 0.0
-		summarizeBy: none
-		sourceColumn: reorder_pct
-
-	column share_pct
-		dataType: double
-		formatString: 0.0
-		summarizeBy: none
-		sourceColumn: share_pct
-
 	partition segments = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "segments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"segment", type text}, {"customers", Int64.Type}, {"median_recency", type number}, {"median_orders", type number}, {"avg_basket", type number}, {"reorder_pct", type number}, {"share_pct", type number}}, "en-US"),
-				    Kept = Table.SelectColumns(Types, {"segment", "customers", "median_recency", "median_orders", "avg_basket", "reorder_pct", "share_pct"})
+				    Types = Table.TransformColumnTypes(Headers, {{"segment", type text}, {"customers", Int64.Type}, {"median_recency", type text}, {"median_orders", type text}, {"avg_basket", type text}, {"reorder_pct", type text}, {"share_pct", type text}}, "en-US"),
+				    Kept = Table.SelectColumns(Types, {"segment", "customers"})
 				in
 				    Kept
 

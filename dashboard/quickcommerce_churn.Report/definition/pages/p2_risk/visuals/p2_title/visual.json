@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "The riskiest 10% lapse at twice the average rate, and timing is the reason",
+                    "value": "STEP 2 OF 4  \u00b7  CAN WE SPOT THEM EARLY?",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#A5B4FC"
                     }
                   }
                 ]
@@ -31,10 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "LightGBM lapse-risk model with SHAP  \u00b7  scored on 41,242 held-out customers",
+                    "value": "Yes: the riskiest 10% the model flags lapse at twice the average rate",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#C7D2FE"
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]

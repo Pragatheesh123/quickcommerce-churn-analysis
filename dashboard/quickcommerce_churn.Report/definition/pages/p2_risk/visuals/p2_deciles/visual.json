@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_deciles",
   "position": {
-    "x": 20,
-    "y": 82,
+    "x": 352,
+    "y": 214,
     "z": 1000,
-    "width": 620,
-    "height": 320,
+    "width": 448,
+    "height": 490,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "risk_deciles.decile",
               "nativeQueryRef": "decile",
-              "displayName": "decile"
+              "displayName": "Risk group"
             }
           ]
         },
@@ -71,19 +71,6 @@
       }
     },
     "objects": {
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -93,6 +80,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
             }
           }
         }
@@ -100,6 +94,13 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -107,6 +108,57 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "risk_deciles"
+                        }
+                      },
+                      "Property": "Decile colour"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -125,7 +177,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share who lapsed, by predicted risk decile (10 = riskiest, test set)'"
+                  "Value": "'Actual lapse rate by predicted risk group (10 = riskiest)'"
                 }
               }
             }

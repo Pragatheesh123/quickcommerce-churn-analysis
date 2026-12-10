@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "p4_reviews",
-  "displayName": "India: reviews",
+  "displayName": "4. Why do Indian users complain?",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280

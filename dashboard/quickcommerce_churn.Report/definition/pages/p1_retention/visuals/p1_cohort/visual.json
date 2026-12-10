@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_cohort",
   "position": {
-    "x": 20,
-    "y": 212,
+    "x": 352,
+    "y": 214,
     "z": 1000,
-    "width": 400,
-    "height": 500,
+    "width": 448,
+    "height": 490,
     "tabOrder": 1000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "lapsed_by_cohort.cohort",
               "nativeQueryRef": "cohort",
-              "displayName": "cohort"
+              "displayName": "Orders placed"
             }
           ]
         },
@@ -52,7 +52,7 @@
               },
               "queryRef": "Sum(lapsed_by_cohort.lapsed_share)",
               "nativeQueryRef": "Sum of lapsed_share",
-              "displayName": "lapsed share"
+              "displayName": "Share lapsed"
             }
           ]
         }
@@ -77,19 +77,6 @@
       }
     },
     "objects": {
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -106,6 +93,13 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -113,6 +107,57 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lapsed_by_cohort"
+                        }
+                      },
+                      "Property": "Cohort colour"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -131,7 +176,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share lapsed, by total orders'"
+                  "Value": "'Share lapsed, by how many orders the customer placed'"
                 }
               }
             }

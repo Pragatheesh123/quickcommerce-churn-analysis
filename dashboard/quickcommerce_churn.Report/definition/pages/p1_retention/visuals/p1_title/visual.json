@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "1 in 3 customers has lapsed, and most lapse in their first 10 orders",
+                    "value": "STEP 1 OF 4  \u00b7  WHO IS LEAVING?",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "10pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
+                      "color": "#A5B4FC"
                     }
                   }
                 ]
@@ -31,10 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Instacart: 206,209 customers  \u00b7  Lapsed = latest order came after a 30+ day gap",
+                    "value": "Customers leave early: 7 in 10 who lapse had placed 10 orders or fewer",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#C7D2FE"
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]

@@ -1,5 +1,8 @@
 table model_metrics
 
+	measure 'LightGBM AUC' = CALCULATE(MAX(model_metrics[roc_auc]), model_metrics[model] = "LightGBM")
+		formatString: 0.000
+
 	column model
 		dataType: string
 		summarizeBy: none
@@ -11,32 +14,14 @@ table model_metrics
 		summarizeBy: none
 		sourceColumn: roc_auc
 
-	column pr_auc
-		dataType: double
-		formatString: 0.000
-		summarizeBy: none
-		sourceColumn: pr_auc
-
-	column precision_top10
-		dataType: double
-		formatString: 0.000
-		summarizeBy: none
-		sourceColumn: precision_top10
-
-	column recall_top10
-		dataType: double
-		formatString: 0.000
-		summarizeBy: none
-		sourceColumn: recall_top10
-
 	partition model_metrics = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "model_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"model", type text}, {"roc_auc", type number}, {"pr_auc", type number}, {"precision_top10", type number}, {"recall_top10", type number}}, "en-US"),
-				    Kept = Table.SelectColumns(Types, {"model", "roc_auc", "pr_auc", "precision_top10", "recall_top10"})
+				    Types = Table.TransformColumnTypes(Headers, {{"model", type text}, {"roc_auc", type number}, {"pr_auc", type text}, {"precision_top10", type text}, {"recall_top10", type text}}, "en-US"),
+				    Kept = Table.SelectColumns(Types, {"model", "roc_auc"})
 				in
 				    Kept
 
