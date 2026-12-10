@@ -11,7 +11,7 @@ from google_play_scraper import reviews, Sort
 # check these package ids on the Play Store before running
 apps = {"zepto": "com.zeptoconsumerapp", "blinkit": "com.grofers.customerapp", "swiggy": "in.swiggy.android"}
 cutoff = datetime(2025, 12, 1)
-max_reviews = 20000
+max_reviews = 150000  # 20000 only reached back a few weeks, raised to try to cover 12 months
 os.makedirs("data/raw/reviews", exist_ok=True)
 
 for app_name, app_id in apps.items():

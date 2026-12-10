@@ -27,9 +27,12 @@ Play Store reviews (from `scripts/collect_reviews.py`, 10 Dec 2026):
 
 | App | Reviews | Earliest | Latest |
 | --- | --- | --- | --- |
-| Zepto | 20,000 | 2026-08-26 | 2026-12-09 |
-| Blinkit | 20,000 | 2026-11-21 | 2026-12-09 |
-| Swiggy (food + Instamart, not filtered yet) | 20,000 | 2026-10-12 | 2026-12-09 |
+| Zepto | 81,683 | 2025-12-01 | 2026-12-09 |
+| Blinkit | 150,000 (cap reached) | 2026-08-18 | 2026-12-09 |
+| Swiggy (food + Instamart, not filtered yet) | 150,000 (cap reached) | 2025-12-28 | 2026-12-09 |
+| **Total** | **381,683** | | |
+
+Zepto covers the full 12 months. Swiggy misses most of December 2025. Blinkit gets about 40,000 reviews a month, so the 150,000 cap only reaches back to mid-August 2026.
 
 ### Lapse definition
 

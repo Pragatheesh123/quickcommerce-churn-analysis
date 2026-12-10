@@ -5,10 +5,11 @@
 - Terms checked: [TBD]
 - Run date: 10 Dec 2026
 - Package ids (checked on the Play Store): Zepto `com.zeptoconsumerapp`, Blinkit `com.grofers.customerapp`, Swiggy `in.swiggy.android`
-- Settings: country = in, lang = en, sort = newest, cut-off = 2025-12-01, max 20,000 per app, 200 per request, 1 second pause
-- Rows: Zepto 20,000 (from 2026-08-26), Blinkit 20,000 (from 2026-11-21), Swiggy 20,000 (from 2026-10-12). All end 2026-12-09
-- Checks: review_id unique in every file; ratings only 1-5; no name or image columns saved
-- Problems: the 20,000 cap was reached long before the 12-month cut-off for every app. Blinkit covers only about 3 weeks, so a month-by-month trend is not possible yet. Swiggy reviews still mix food and Instamart
+- Settings: country = in, lang = en, sort = newest, cut-off = 2025-12-01, 200 per request, 1 second pause
+- Run 1 (cap 20,000 per app): every app hit the cap within weeks (Blinkit reached back only to 2026-11-21). Replaced by run 2
+- Run 2 (cap 150,000 per app, 12:15-13:24): Zepto 81,683 (from 2025-12-01, reached the cut-off), Blinkit 150,000 (from 2026-08-18, cap reached), Swiggy 150,000 (from 2025-12-28, cap reached). All end 2026-12-09. Total 381,683, about 41 MB of Parquet
+- Checks: review_id unique in every file; ratings only 1-5; no empty text; no name or image columns saved
+- Problems: Blinkit covers only Aug-Dec 2026 (about 40k reviews a month). Swiggy reviews still mix food and Instamart
 
 ## Layer B: price snapshot
 
