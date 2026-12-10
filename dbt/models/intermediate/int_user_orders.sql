@@ -1,8 +1,14 @@
--- every order with the user's total orders and two flags:
--- is_latest = the user's last order (train/test), is_lapse = came after a 30+ day gap
+-- every order, plus the user's total orders and two flags:
+-- is_latest = the user's last order, is_lapse = the order came after a 30+ day gap
+with totals as (
+    select user_id, max(order_number) as user_total_orders
+    from {{ ref('stg_orders') }}
+    group by user_id
+)
 select
     o.*,
-    max(order_number) over (partition by user_id) as user_total_orders,
-    order_number = max(order_number) over (partition by user_id) as is_latest,
-    coalesce(days_since_prior_order = 30, false) as is_lapse
+    t.user_total_orders,
+    o.order_number = t.user_total_orders as is_latest,
+    case when o.days_since_prior_order = 30 then true else false end as is_lapse
 from {{ ref('stg_orders') }} o
+join totals t on o.user_id = t.user_id

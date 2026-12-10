@@ -14,6 +14,9 @@ Read PRD.md first. It is the single source of truth for scope, definitions and m
 - Plain top-to-bottom scripts and notebooks. Few or no custom functions, no classes, no type hints.
 - Short comments, no decorative banners, no extra blank lines.
 - Prefer DuckDB SQL over clever pandas. Every line should be easy to explain in an interview.
+- SQL: use group by + join and `case when`. No window functions (`over (partition by ...)`), no `filter (where ...)`, no `coalesce` tricks.
+- Python: only import what is needed. No pipelines, warning filters or helper wrappers; use a library's built-in option when it exists (e.g. LightGBM `pred_contrib=True` for SHAP).
+- Charts: `plt.style.use('seaborn-v0_8-whitegrid')` and `ax.bar_label`, no hand-placed label offsets.
 
 ## Fixed definitions (Week 1)
 - Lapse: an order with days_since_prior_order = 30 (the cap).
