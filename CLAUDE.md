@@ -7,7 +7,7 @@ Read PRD.md first. It is the single source of truth for scope, definitions and m
 - After each analysis step, suggest at least one check (row counts, totals that must match, a hand-checked example).
 - Add a row to docs/ai_work_log.md after every session: what AI drafted, what it got wrong, how it was caught.
 - Do not change a definition in PRD section 5 without asking. Proposed definitions must be confirmed before use.
-- Stick to Q1-Q7. New ideas go to "Next steps" in the README, not into the code.
+- Stick to Q1-Q6 (Q7, the price layer, was dropped in PRD v1.2 because the apps' terms forbid price collection). New ideas go to "Next steps" in the README, not into the code.
 - Push back when a request goes against the PRD or adds scope. Do not just agree.
 
 ## Code style

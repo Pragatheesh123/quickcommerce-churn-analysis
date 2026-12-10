@@ -8,7 +8,6 @@ Full plan: [PRD.md](PRD.md)
 
 - Instacart Market Basket Analysis (Kaggle, public, anonymised): https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis
 - Layer A: public Play Store reviews of Zepto, Blinkit and Swiggy Instamart (India)
-- Layer B: one-time price and availability snapshot from the same three apps
 
 Row counts after load (from `scripts/load_instacart.py`, 10 Dec 2026):
 
@@ -47,7 +46,7 @@ A customer is **lapsed** if their latest order came after a gap of 30+ days (the
 - US sample from 2017: findings are about behaviour patterns, not Indian market size.
 - Reviews are not a random sample: unhappy users write more. Results show what complainers complain about.
 - Reviews were collected with google-play-scraper. Google's terms discourage scraping, so this is a grey area. To keep it responsible: no reviewer names, hashed IDs, one collection run only, and no review text is published here, only counts, shares and paraphrased examples. Details in [docs/data_collection_notes.md](docs/data_collection_notes.md).
-- The price data is one day in one city (Chennai, 8 pincodes), not a trend.
+- No app prices. A price comparison across Blinkit, Zepto and Instamart was planned but dropped: all three apps' terms forbid collecting prices (details in [docs/data_collection_notes.md](docs/data_collection_notes.md)).
 
 ## How to run
 
@@ -113,7 +112,11 @@ Features use only orders before each customer's latest order. 60/20/20 split by 
 
 **A/B test, designed, not run:** a "your usual items" reminder at day 20 with no order. Baseline: 58.1% of customers who reach day 20 go on to lapse. Sample size per arm (alpha 0.05, power 0.8): 38,347 / 9,615 / 4,285 to detect a 1 / 2 / 3 point drop. Recommended: plan for 2 points, 19,230 customers in total.
 
-Q6-Q7: [TBD]
+Q6: [TBD]
+
+## Next steps
+
+- Ask Blinkit, Zepto and Swiggy for written permission to compare prices; their terms allow use with consent. Without it, no price data is collected.
 
 ## How I used AI
 

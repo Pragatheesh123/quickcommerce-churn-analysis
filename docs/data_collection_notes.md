@@ -15,17 +15,14 @@
 - Checks: review_id unique in every file; ratings only 1-5; no empty text; no name or image columns saved
 - Problems: Blinkit covers only Aug-Dec 2026 (about 40k reviews a month). Swiggy reviews still mix food and Instamart
 
-## Layer B: price snapshot
+## Layer B: price snapshot — DROPPED (10 Dec 2026)
 
-- Terms checked per app (10 Dec 2026, automated fetch):
-  - Blinkit: blinkit.com/terms and blinkit.com/robots.txt both returned 403 to an automated fetch. Not checked. **Read the terms by hand in a browser.**
-  - Zepto: terms page returned no readable text (built by script). robots.txt allows everything (`User-agent: * / Allow: /`). **Read the terms by hand.**
-  - Swiggy / Instamart: terms page returned only its title (built by script). robots.txt disallows `/product`, `/product-category` and `/category/*`, with no Instamart-specific rule. **Read the terms by hand.**
-  - Decision per app: [TBD]
-- Basket: `data/reference/basket.csv`, 100 items drafted 10 Dec 2026. Each item still needs checking on all three apps (same brand and pack size). The 6 `fresh` items (eggs, onion, potato, tomato, banana) are store brands and cannot be brand-matched; compare them by pack size only, or drop them
-- Run date and time: [TBD]
-- City: Chennai (decided 10 Dec 2026)
-- Pincodes: `data/reference/pincodes.csv`, 4 central (T. Nagar 600017, Adyar 600020, Anna Nagar 600040, Perambur 600011) and 4 outer (Velachery 600042, Sholinganallur 600119, Porur 600116, Ambattur 600053). Still to check: all three apps deliver to each pincode. If one doesn't, swap in a nearby pincode and note it here
-- Method (Apify or Playwright): [TBD]
-- Rows collected, items matched on all three apps: [TBD]
-- Problems: [TBD]
+Not collected. All three apps' terms of use forbid collecting prices. Summary of the clauses (as read by a separate Claude session on 10 Dec 2026; **not yet confirmed by Pragatheesh against the live pages**; confirm the wording before quoting it anywhere public):
+
+- **Blinkit** (terms last updated February 2026): access is licensed "for personal use only", and the licence excludes "any collection, use or derivative use of ... product listings, descriptions, or prices", as well as data mining and robots.
+- **Zepto** (version 1.5, 20 August 2026, clause 10.4): no robots, spiders or other automatic tools, "or any similar or equivalent manual process", to access, acquire, copy or monitor any part of the platform. Clause 10.2 bans copying the platform for commercial purposes.
+- **Swiggy / Instamart**: near-identical wording to Zepto, naming "page-scrape" and manual copying. A newer section allows AI assistants only for browsing, ordering and managing your own account, not data collection.
+
+Automated fetches could not read these pages (Blinkit returned 403; Zepto and Swiggy build their text with scripts). Their robots.txt files: Zepto allows everything; Swiggy disallows `/product`, `/product-category` and `/category/*`.
+
+**Decision:** drop Layer B entirely (PRD v1.2), following section 14: drop an app whose terms forbid collection and never work around it. Neither Apify nor copying prices by hand changes this. The draft basket (100 items) and Chennai pincode list were deleted from the repo (still in git history). The only legitimate route would be written permission from each company, listed under Next steps in the README.

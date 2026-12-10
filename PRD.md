@@ -1,10 +1,11 @@
 # PRD: Quick-Commerce Churn & Demand Analysis (AI-first)
 
-**Owner:** Pragatheesh Senthil · **Created:** 10 Dec 2026 · **Updated:** 10 Dec 2026 (v1.1) · **Status:** Ready to build
-**Time budget:** 10–12 hours/week · **Target finish:** ~7 weeks (end of January 2027)
+**Owner:** Pragatheesh Senthil · **Created:** 10 Dec 2026 · **Updated:** 10 Dec 2026 (v1.2) · **Status:** In progress (v1.2)
+**Time budget:** 10–12 hours/week · **Target finish:** ~6 weeks (mid-January 2027)
 
 **Change log**
 - v1.1 (10 Dec 2026): Added two India data layers: (A) public Play Store reviews of Zepto, Blinkit and Swiggy Instamart, and (B) a one-time price and availability snapshot from the same three apps. Added Q6–Q7, FR10–FR11, new definitions (marked *proposed*), and two extra weeks.
+- v1.2 (10 Dec 2026): **Dropped Layer B (price snapshot).** All three apps' terms forbid collecting prices, by bots or by hand (see `docs/data_collection_notes.md`). Under section 14's rule (drop an app whose terms forbid collection, never work around it), the whole layer goes: G10, Q7, FR11 and the price definitions are removed, the dashboard's 4th page becomes "India: reviews", and the plan is one week shorter.
 
 ---
 
@@ -30,7 +31,7 @@ An end-to-end analysis of ~3 million real grocery orders, built the way a quick-
 
 The Instacart orders give the **behaviour** (who drifts away and when). Two India layers add what Instacart cannot:
 - **Layer A: public app reviews** of Zepto, Blinkit and Instamart give the **customer's own reasons** for leaving, in the Indian market, with real dates.
-- **Layer B: a one-time price and availability snapshot** from the same three apps across several pincodes shows **how price and stock-outs differ by app and area**.
+- ~~Layer B: a one-time price and availability snapshot~~ **Dropped in v1.2**: the apps' terms forbid collecting prices.
 
 **One-line pitch:** *"Which customers are about to stop ordering, why do Indian quick-commerce users say they leave, and what should an app stock and push to keep them?"*
 
@@ -54,13 +55,14 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 - G7. Deliver a one-page recommendation memo and a dashboard a manager understands in 10 seconds.
 - G8. Show an AI-first workflow: time saved and AI errors caught, documented.
 - G9. Find the main complaint themes in Indian quick-commerce app reviews, and how they change month by month and between apps (Layer A).
-- G10. Compare price, discount and out-of-stock rates for a fixed basket of everyday items across apps and pincodes (Layer B).
+- ~~G10. Compare prices across apps and pincodes (Layer B).~~ Dropped in v1.2.
 
 **Non-goals**
-- No revenue or rupee impact from the Instacart data (it has no prices). Rupee figures appear only in Layer B, as shelf prices seen on one day.
-- No linking of Instacart customers to Indian reviews or prices: they are separate sources answering separate questions.
+- No revenue or rupee impact from the Instacart data (it has no prices). No rupee figures anywhere.
+- No linking of Instacart customers to Indian reviews: they are separate sources answering separate questions.
 - No collecting personal data: no reviewer names or IDs stored, nothing behind a login, no account creation.
-- No ongoing or repeated scraping; Layer B is a single snapshot.
+- No ongoing or repeated scraping; reviews were collected once.
+- No app price collection of any kind (the apps' terms forbid it).
 - No real-time system, no app, no chatbot.
 - No claims that the A/B test was run.
 - No deep-learning models; explainable models only.
@@ -105,7 +107,9 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 - The Swiggy app mixes food delivery and Instamart; keyword filtering will miss or misfile some reviews. Report the filter's precision from a hand-checked sample.
 - Play Store may not return the full history; record the earliest date actually collected per app.
 
-### 4.3 Layer B: price and availability snapshot (India)
+### 4.3 Layer B: price and availability snapshot (India) — DROPPED in v1.2
+
+*Kept for the record. The plan below was not carried out because all three apps' terms forbid collecting prices.*
 
 | Item | Plan |
 | --- | --- |
@@ -140,9 +144,9 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 | **Complaint review** *(proposed)* | A review with rating 1 or 2. |
 | **Review theme** *(proposed)* | One of a fixed list, set in Week 5 from a read of 200 reviews: e.g. late delivery, wrong/missing item, quality/expired, price & fees, refund/support, app bugs, stock-outs, positive. A review can carry more than one theme. |
 | **Theme share** *(proposed)* | Complaint reviews tagged with a theme ÷ all complaint reviews, per app per month. |
-| **Basket price** *(proposed)* | Sum of selling prices for items available on all three apps at a pincode. |
-| **Price index** *(proposed)* | An app's basket price ÷ the cheapest app's basket price at the same pincode (1.00 = cheapest). |
-| **Out-of-stock rate** *(proposed)* | Basket items listed but shown unavailable ÷ basket items listed, per app per pincode. |
+| ~~Basket price~~ *(dropped v1.2)* | Sum of selling prices for items available on all three apps at a pincode. |
+| ~~Price index~~ *(dropped v1.2)* | An app's basket price ÷ the cheapest app's basket price at the same pincode (1.00 = cheapest). |
+| ~~Out-of-stock rate~~ *(dropped v1.2)* | Basket items listed but shown unavailable ÷ basket items listed, per app per pincode. |
 
 *Definitions marked "proposed" must be confirmed by Pragatheesh before use (rule 4).*
 
@@ -156,7 +160,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 | Q4 | What to stock, when? | SQL demand heatmap by hour × day × department | Heatmap + peak-hour table |
 | Q5 | What could win them back? | Association rules (support, confidence, lift); A/B test design with power analysis | Bundle list + test plan with sample size |
 | Q6 | Why do Indian quick-commerce users say they leave? (Layer A) | Rule-based theme tagging, checked against a 200-review hand-labelled sample; theme share by app and month; TF-IDF + NMF topics as a cross-check | Theme-share chart by app + monthly trend + tagging accuracy |
-| Q7 | How do price and stock-outs differ by app and area? (Layer B) | SQL on the snapshot: price index, discount, out-of-stock rate, delivery fee and ETA by app × pincode | Comparison table + pincode map or bar chart |
+| ~~Q7~~ | *Dropped in v1.2 (apps' terms forbid price collection).* ~~How do price and stock-outs differ by app and area?~~ | SQL on the snapshot: price index, discount, out-of-stock rate, delivery fee and ETA by app × pincode | Comparison table + pincode map or bar chart |
 
 ## 7. Functional requirements
 
@@ -191,7 +195,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 - Clearly labelled **"designed, not run"**.
 
 **FR7. Dashboard**
-- Power BI, 4 pages: Retention & lapse, At-risk customers & reasons, Demand heatmap, India: reviews & prices.
+- Power BI, 4 pages: Retention & lapse, At-risk customers & reasons, Demand heatmap, India: reviews.
 - Export as PDF + screenshots in the README (and a public link if published).
 
 **FR8. Memo & README**
@@ -207,7 +211,7 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 - Hand-label 200 reviews (stratified by app and rating); report precision and recall of the theme tagger on them. If AI helps label, log it and hand-check at least 100.
 - Notebook `06_review_themes.ipynb`: theme share by app, by month; top themes among 1–2 star reviews; how themes map to Instacart lapse drivers from Q2 (discussion only, no data join).
 
-**FR11. Price snapshot layer (Q7)**
+**FR11. Price snapshot layer (Q7) — DROPPED in v1.2** (not built; kept for the record)
 - `data/reference/basket.csv`: the fixed 100-item list, written before collection.
 - `scripts/collect_prices.py` (or an Apify run config saved in `scripts/apify/`): one run, all apps × pincodes.
 - dbt: `stg_prices`, `mart_price_comparison`. Tests: price > 0, selling_price ≤ mrp, in_stock is boolean, one row per app × pincode × item_key.
@@ -232,7 +236,6 @@ Teams need to know who is drifting, why, and which actions (reminders, bundles, 
 | Optional | BigQuery sandbox (run marts in the cloud), GitHub Actions (run dbt tests on push) |
 | AI assistants | Claude (chat + VS Code), others as needed, all logged |
 | Review collection | google-play-scraper (Python) |
-| Price collection | Apify actors (default) or Playwright |
 | Text analysis | scikit-learn (TF-IDF, NMF), regex/keyword rules |
 
 ## 9. Repository structure
@@ -244,15 +247,10 @@ quickcommerce-churn/
 ├── data/
 │   ├── raw/              # Kaggle CSVs (git-ignored)
 │   │   ├── reviews/      # Play Store reviews, Parquet (git-ignored)
-│   │   └── prices/       # price snapshot (git-ignored)
-│   ├── reference/
-│   │   └── basket.csv    # fixed 100-item list (committed)
 │   └── qc.duckdb         # git-ignored
 ├── scripts/
 │   ├── load_instacart.py
 │   ├── collect_reviews.py
-│   ├── collect_prices.py
-│   └── apify/            # saved actor run configs
 ├── dbt/
 │   ├── models/staging/
 │   ├── models/intermediate/
@@ -265,7 +263,6 @@ quickcommerce-churn/
 │   ├── 04_demand_heatmap.ipynb
 │   ├── 05_bundles_ab_design.ipynb
 │   ├── 06_review_themes.ipynb
-│   └── 07_price_availability.ipynb
 ├── src/                  # reusable feature and metric code
 ├── tests/                # pytest checks on features and metrics
 ├── dashboard/            # .pbix, PDF export, screenshots
@@ -282,12 +279,11 @@ quickcommerce-churn/
 | Week | Work | Done when |
 | --- | --- | --- |
 | 1 | Repo setup, data load into DuckDB, dbt staging + tests, row counts recorded, final lapse definition chosen. **Also:** run `collect_reviews.py` once (it runs in the background) | `dbt build` passes; counts in README; raw reviews saved |
-| 2 | Q1 + Q2: retention, lapse rates, lapsed vs loyal, RFM segments. **Also:** check terms of use, fix the 100-item basket and 8 pincodes | Notebooks 01–02 run end to end; charts saved; `basket.csv` committed |
-| 3 | Q3: features, baseline + LightGBM, SHAP. **Also:** run the one-time price snapshot | Metrics table + 3 explained customers; raw prices saved |
+| 2 | Q1 + Q2: retention, lapse rates, lapsed vs loyal, RFM segments. **Also:** check terms of use *(done: terms forbid price collection, Layer B dropped)* | Notebooks 01–02 run end to end; charts saved |
+| 3 | Q3: features, baseline + LightGBM, SHAP. ~~Also: run the one-time price snapshot~~ *(dropped)* | Metrics table + 3 explained customers |
 | 4 | Q4 + Q5: heatmap, bundles, A/B sample size | Notebooks 04–05 done |
-| 5 | Q6: theme list, hand-label 200 reviews, tagger, theme shares | Notebook 06 done; tagger accuracy reported |
-| 6 | Q7: item matching, price index, out-of-stock; dbt models + tests for both layers | Notebook 07 done; `dbt build` passes for all layers |
-| 7 | Power BI dashboard (4 pages, adds "India: reviews & prices"), memo, README, AI work log tidy-up, 3-minute demo video, LinkedIn post | Definition of done (section 11) met |
+| 5 | Q6: theme list, hand-label 200 reviews, tagger, theme shares; dbt `stg_reviews` + `mart_review_themes` + tests | Notebook 06 done; tagger accuracy reported; `dbt build` passes |
+| 6 | Power BI dashboard (4 pages, 4th is "India: reviews"), memo, README, AI work log tidy-up, 3-minute demo video, LinkedIn post | Definition of done (section 11) met |
 
 **Data collection time estimate (hands-on hours, not waiting time)**
 
@@ -301,7 +297,7 @@ quickcommerce-churn/
 | Prices: run Apify actors (Option 1) | 2–3 h incl. setup | ~$5–15 of Apify credit |
 | Prices: own Playwright scraper (Option 2, instead) | 15–25 h | Location pop-ups, changing page structure, blocking |
 | Prices: match items across apps, clean | 3–4 h | Manual matching is the slow part |
-| **Layer B total** | **~8–11 h (Apify) or ~21–33 h (own scraper)** | |
+| **Layer B total** | **Dropped in v1.2: 0 h** | |
 
 ## 11. Definition of done (acceptance criteria)
 
@@ -312,7 +308,7 @@ quickcommerce-churn/
 - [ ] Model metrics reported on a held-out test set, with a logistic baseline for comparison.
 - [ ] A/B test labelled "designed, not run".
 - [ ] Dashboard: 4 pages, readable in 10 seconds per page.
-- [ ] Reviews and price data hold no personal fields; collection notes record terms checked, dates, settings and row counts.
+- [ ] Review data holds no personal fields; collection notes record terms checked, dates, settings and row counts.
 - [ ] Review theme tagger accuracy reported on the hand-labelled sample.
 - [ ] Review bias and one-day snapshot limits stated in the README.
 - [ ] Memo fits one page.
@@ -333,7 +329,6 @@ quickcommerce-churn/
 - Built a lapse-risk model (LightGBM, ROC-AUC [score]) with SHAP explanations, flagging [X]% of customers as at risk with [precision] precision in the top decile.
 - Mapped demand by hour, day and department and identified [N] bundle opportunities; designed an A/B test needing [N] users per arm to detect a [X]-point drop in lapse rate.
 - Collected and analysed [N] Play Store reviews of Zepto, Blinkit and Instamart; found [theme] was the top complaint ([X]% of 1–2 star reviews), with a tagger checked at [precision] precision on a hand-labelled sample.
-- Compared a 100-item basket across 3 apps and [N] pincodes; found [finding on price index or stock-outs].
 - Delivered the analysis AI-first in [N] days; my verification checks caught [Z] AI errors before publishing.
 
 ## 14. Risks and mitigations
@@ -344,12 +339,11 @@ quickcommerce-churn/
 | Data leakage in the model | Build features only from orders before the last one; split by user |
 | Churn proxy questioned in interviews | State the cap-at-30 limit and why the proxy is reasonable |
 | AI-generated code with silent errors | Checks after every step; log every caught error |
-| Scope creep | Stick to Q1–Q7; anything new goes to a "Next steps" list in the README |
-| An app's terms forbid automated collection, or it blocks requests | Check terms in Week 2; drop that app from Layer B and say so; never work around blocks |
-| Price scraper breaks mid-run | Use Apify (Option 1) first; collect all apps on one day; if an app fails, record it rather than re-running on a different day |
+| Scope creep | Stick to Q1–Q6; anything new goes to a "Next steps" list in the README |
+| An app's terms forbid automated collection, or it blocks requests | Check terms in Week 2; drop that app and say so; never work around blocks. *Happened: all three apps forbid it, Layer B dropped in v1.2* |
 | Review bias (complainers over-represented) | Report theme *shares among complaints*, not "% of users unhappy" |
 | Instamart reviews mixed into Swiggy app | Keyword filter + hand-check 100 filtered reviews; report precision |
-| Two extra weeks push the finish date | Layer B is the first thing to cut if behind; Layer A stays |
+| Extra weeks push the finish date | Layer B was cut (v1.2); Layer A stays |
 
 ## 15. Interview talking points (prepare after building)
 
@@ -359,4 +353,4 @@ quickcommerce-churn/
 - How the A/B sample size was calculated, and why it was not run.
 - One AI error caught and how.
 - Why reviews show complaint themes but not how many users are unhappy.
-- How the price snapshot was collected responsibly (terms checked, no login, one run, no personal data).
+- Why the price snapshot was dropped: all three apps' terms forbid collecting prices, so it was cut rather than worked around.
